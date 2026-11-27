@@ -43,3 +43,25 @@ h1 { margin: 0 0 6px; font-size: 36px; }
 h2 { margin: 0 0 10px; font-size: 22px; }
 .subtitle { color: var(--muted); margin: 0; }
 a { color: var(--accent); }
+
+
+.project {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.project:first-of-type {
+  border-top: none;
+}
+
+.project h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.tools {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
