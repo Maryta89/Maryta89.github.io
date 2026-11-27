@@ -41,9 +41,9 @@ main {
 
 h1 { margin: 0 0 6px; font-size: 36px; }
 h2 { margin: 0 0 10px; font-size: 22px; }
+h3 { margin: 0 0 6px; font-size: 18px; }
 .subtitle { color: var(--muted); margin: 0; }
 a { color: var(--accent); }
-
 
 .project {
   border-top: 1px solid var(--border);
@@ -54,14 +54,48 @@ a { color: var(--accent); }
   border-top: none;
 }
 
-.project h3 {
-  margin: 0 0 6px;
-  font-size: 18px;
-}
-
 .tools {
   font-family: Consolas, monospace;
   font-size: 13px;
   color: var(--muted);
   margin: 6px 0 0;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.skills li {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.timeline-item {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.timeline-item:first-of-type {
+  border-top: none;
+}
+
+.date {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 0 40px;
 }
