@@ -51,6 +51,7 @@ a { color: var(--accent); }
   margin: 28px 28px 0;
   border-radius: 36px 36px 0 0;
   min-height: calc(100vh - 28px);
+  overflow: hidden;
 }
 
 /* ---------- Navigation ---------- */
@@ -224,6 +225,130 @@ a { color: var(--accent); }
   color: var(--text);
 }
 
+/* ---------- Info strip ---------- */
+
+.strip {
+  background: var(--blue-soft);
+}
+
+.strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.strip-item {
+  padding: 26px 28px;
+  border-left: 1px solid rgba(42, 52, 65, 0.18);
+}
+
+.strip-item:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.strip-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.strip-value {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* ---------- About ---------- */
+
+.about {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 24px;
+}
+
+.section-label::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: var(--beige);
+}
+
+.about-title {
+  font-size: 58px;
+  line-height: 1.02;
+}
+
+.about-title em {
+  color: var(--accent);
+}
+
+.about-lead {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
+  line-height: 1.3;
+  margin: 0 0 22px;
+}
+
+.about-text p {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 70px;
+}
+
+.about-card {
+  border-radius: 24px;
+  padding: 28px 28px 32px;
+}
+
+.about-card.green { background: var(--green-soft); }
+.about-card.rose { background: var(--rose-soft); }
+.about-card.sand { background: var(--panel); }
+
+.card-number {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 40px;
+  color: var(--accent);
+  margin: 0 0 18px;
+  line-height: 1;
+}
+
+.about-card h3 {
+  margin-bottom: 8px;
+}
+
+.about-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 860px) {
@@ -243,6 +368,20 @@ a { color: var(--accent); }
   .tagline { font-size: 28px; margin-left: auto; margin-right: auto; }
   .buttons { justify-content: center; }
   .dots, .ring { display: none; }
+
+  .strip-grid { grid-template-columns: 1fr; }
+  .strip-item,
+  .strip-item:first-child {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid rgba(42, 52, 65, 0.18);
+  }
+  .strip-item:first-child { border-top: none; }
+
+  .about { padding-top: 70px; padding-bottom: 70px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-title { font-size: 42px; }
+  .about-cards { grid-template-columns: 1fr; margin-top: 44px; }
 }
 
 @media (max-width: 600px) {
