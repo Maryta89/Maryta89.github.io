@@ -1,10 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap');
+
 :root {
-  --bg: #0f1419;
-  --cell: #1a212b;
-  --border: #2d3846;
-  --text: #e6edf3;
-  --muted: #8b98a8;
-  --accent: #4fc3a1;
+  --bg: #F5F0E8;
+  --panel: #E6DED0;
+  --beige: #C4B8A0;
+  --blue-soft: #B8CCD9;
+  --green-soft: #C2DCC4;
+  --rose-soft: #D4C8C8;
+  --text: #2A3441;
+  --muted: #5C6670;
+  --accent: #4A6B85;
 }
 
 * { box-sizing: border-box; }
@@ -13,89 +18,33 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Segoe UI", Arial, sans-serif;
-  line-height: 1.6;
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.7;
 }
 
-main {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 40px 20px;
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
 }
 
-.cell {
-  background: var(--cell);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: 6px;
-  padding: 20px 24px;
-  margin-bottom: 24px;
-}
+h1 { font-size: 64px; }
+h2 { font-size: 44px; }
+h3 { font-size: 26px; }
 
-.label {
-  font-family: Consolas, monospace;
-  font-size: 13px;
-  color: var(--accent);
-  margin-bottom: 10px;
-}
-
-h1 { margin: 0 0 6px; font-size: 36px; }
-h2 { margin: 0 0 10px; font-size: 22px; }
-h3 { margin: 0 0 6px; font-size: 18px; }
-.subtitle { color: var(--muted); margin: 0; }
 a { color: var(--accent); }
 
-.project {
-  border-top: 1px solid var(--border);
-  padding: 16px 0;
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-.project:first-of-type {
-  border-top: none;
-}
-
-.tools {
-  font-family: Consolas, monospace;
-  font-size: 13px;
-  color: var(--muted);
-  margin: 6px 0 0;
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.skills li {
-  font-family: Consolas, monospace;
-  font-size: 13px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 4px 10px;
-}
-
-.timeline-item {
-  border-top: 1px solid var(--border);
-  padding: 12px 0;
-}
-
-.timeline-item:first-of-type {
-  border-top: none;
-}
-
-.date {
-  font-family: Consolas, monospace;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  padding: 20px 0 40px;
+.photo {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
 }
