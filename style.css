@@ -492,7 +492,9 @@ a { color: var(--accent); }
   background: var(--card);
   padding: 56px 28px 28px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
 }
 
 .project-media img {
@@ -500,6 +502,7 @@ a { color: var(--accent); }
   width: 100%;
   height: auto;
   border-radius: 10px;
+  border: 1px solid var(--panel);
 }
 
 .project-flag {
