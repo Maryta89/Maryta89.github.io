@@ -800,7 +800,20 @@ a { color: var(--accent); }
   transition: padding 0.2s, color 0.2s;
 }
 
-.contact-links a span {
+.contact-links a .link-name {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-links a svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.contact-links a .link-url {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--blue-soft);
@@ -821,9 +834,8 @@ a { color: var(--accent); }
 
 .contact-bar {
   display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
   margin-top: 90px;
   padding-top: 24px;
   border-top: 1px solid rgba(245, 240, 232, 0.25);
