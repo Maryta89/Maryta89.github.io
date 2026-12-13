@@ -839,12 +839,14 @@ a { color: var(--accent); }
   justify-content: center;
   text-align: center;
   margin-top: 90px;
-  padding-top: 24px;
+  padding-top: 32px;
   border-top: 1px solid rgba(245, 240, 232, 0.25);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: rgba(245, 240, 232, 0.6);
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  color: rgba(245, 240, 232, 0.92);
 }
 
 /* ---------- Mobile ---------- */
@@ -902,7 +904,7 @@ a { color: var(--accent); }
   .contact-title { font-size: 46px; margin-bottom: 40px; }
   .contact-grid { grid-template-columns: 1fr; gap: 36px; }
   .contact-links a { font-size: 24px; }
-  .contact-bar { margin-top: 56px; }
+  .contact-bar { margin-top: 56px; font-size: 24px; }
 }
 
 @media (max-width: 600px) {
