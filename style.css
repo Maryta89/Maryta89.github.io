@@ -845,8 +845,6 @@ a { color: var(--accent); }
   color: rgba(245, 240, 232, 0.6);
 }
 
-/* ---------- Mobile ---------- */
-
 footer {
   width: 100%;
   text-align: center;
@@ -856,6 +854,8 @@ footer {
   color: rgba(245, 240, 232, 0.6);
   padding: 24px 0 30px;
 }
+
+/* ---------- Mobile ---------- */
 
 @media (max-width: 860px) {
   .sheet {
