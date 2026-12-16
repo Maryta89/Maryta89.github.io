@@ -80,6 +80,44 @@ a { color: var(--accent); }
   text-decoration: none;
 }
 
+/* Round logo in the top-left corner */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 4px;
+  border: 2px solid #2FA36B;
+  box-shadow:
+    0 0 0 4px rgba(47, 163, 107, 0.16),
+    0 6px 18px rgba(47, 163, 107, 0.38);
+  transition: box-shadow 0.3s;
+}
+
+.brand:hover .brand-logo {
+  animation: logo-pulse 1.1s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 0 6px rgba(47, 163, 107, 0.22),
+    0 8px 24px rgba(47, 163, 107, 0.55);
+}
+
+@keyframes logo-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .brand-logo { animation: none; transform: scale(1.08); }
+}
+
 .nav-links {
   display: flex;
   gap: 30px;
@@ -264,6 +302,16 @@ a { color: var(--accent); }
 .btn-secondary:hover {
   background: var(--text);
   color: var(--bg);
+}
+
+/* Contact button in the hero: same size as the green button, bold text, thicker border */
+.hero-text .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 17px 40px;
+  font-size: 18px;
+  font-weight: 700;
+  border-width: 2px;
 }
 
 /* Large, bold green button in the hero that opens the projects page */
@@ -949,6 +997,8 @@ a { color: var(--accent); }
   .contact-grid { grid-template-columns: 1fr; gap: 36px; }
   .contact-links a { font-size: 24px; }
   .contact-bar { margin-top: 56px; font-size: 24px; }
+
+  .brand-logo { width: 48px; height: 48px; }
 }
 
 @media (max-width: 600px) {
