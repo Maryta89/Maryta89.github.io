@@ -266,6 +266,37 @@ a { color: var(--accent); }
   color: var(--bg);
 }
 
+/* Large, bold green button in the hero that opens the projects page */
+.btn-projects {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #1F7A52;
+  color: #ffffff;
+  border-color: #1F7A52;
+  padding: 18px 40px;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(31, 122, 82, 0.35);
+}
+
+.btn-projects::after {
+  content: "→";
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.btn-projects:hover {
+  background: #16603f;
+  border-color: #16603f;
+  box-shadow: 0 14px 30px rgba(31, 122, 82, 0.45);
+}
+
+.btn-projects:hover::after {
+  transform: translateX(5px);
+}
+
 /* ---------- Info strip ---------- */
 
 .strip {
@@ -638,6 +669,19 @@ a { color: var(--accent); }
   background: var(--bg);
   color: var(--navy);
   border-color: var(--bg);
+}
+
+/* Green button next to "View repository" that opens the projects page */
+.btn-green {
+  background: #2FA36B;
+  color: #ffffff;
+  border-color: #2FA36B;
+  font-weight: 600;
+}
+
+.btn-green:hover {
+  background: #23885a;
+  border-color: #23885a;
 }
 
 /* ---------- Experience (compact) ---------- */
