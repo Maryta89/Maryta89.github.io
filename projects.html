@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Data analytics projects by Maryam Talebzadeh.">
+  <title>Projects | Maryam Talebzadeh</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Styles used only on this page */
+
+    .page-head {
+      padding-top: 60px;
+      padding-bottom: 70px;
+    }
+
+    .page-title {
+      font-size: 72px;
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .page-title em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .page-intro {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0;
+    }
+
+    .projects-page {
+      padding-top: 90px;
+      padding-bottom: 100px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 240, 232, 0.16);
+      border-radius: 28px;
+      padding: 36px 34px 34px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(194, 220, 196, 0.6);
+    }
+
+    .project-card h3 {
+      font-size: 30px;
+      line-height: 1.1;
+      color: var(--bg);
+      margin-bottom: 10px;
+    }
+
+    .project-card .project-meta {
+      margin-bottom: 16px;
+    }
+
+    .project-card .project-desc {
+      flex-grow: 1;
+    }
+
+    .project-card .project-result {
+      font-size: 18px;
+    }
+
+    .project-card .chips {
+      margin-bottom: 24px;
+    }
+
+    .back-wrap {
+      margin-top: 56px;
+      display: flex;
+      justify-content: center;
+    }
+
+    @media (max-width: 860px) {
+      .page-head { padding-top: 30px; padding-bottom: 50px; }
+      .page-title { font-size: 46px; }
+      .projects-page { padding-top: 60px; padding-bottom: 70px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { padding: 28px 24px 28px; }
+      .project-card h3 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sheet">
+
+    <nav>
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">Maryam Talebzadeh</a>
+        <div class="nav-links">
+          <a href="index.html#about">About</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="container page-head">
+      <p class="eyebrow">Portfolio</p>
+      <h1 class="page-title">My <em>projects.</em></h1>
+      <p class="page-intro">A collection of my data analytics work: time series, statistics, dashboards and exploratory analysis.</p>
+    </header>
+
+    <section class="projects projects-page">
+      <div class="container">
+
+        <p class="section-label">All projects</p>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <p class="project-index">Project 01</p>
+            <h3>Can a simple ARIMA model beat “right now repeated”?</h3>
+            <p class="project-meta">24-hour temperature forecasting experiment, Jyväskylä</p>
+            <p class="project-desc">A forecasting experiment on hourly temperature data from the Finnish Meteorological Institute open data, comparing ARIMA models with a naive baseline that repeats the last value.</p>
+            <p class="project-result">ARIMA was about 20% better than repeating the last value, but the two best models were practically equal.</p>
+            <ul class="chips">
+              <li>Python</li>
+              <li>ARIMA</li>
+              <li>Time series</li>
+              <li>FMI open data</li>
+            </ul>
+            <div class="buttons">
+              <!-- Add your repository link below, then remove the comment marks:
+              <a class="btn btn-light" href="PUT-REPOSITORY-LINK-HERE" target="_blank" rel="noopener">View repository</a>
+              -->
+            </div>
+          </article>
+
+          <article class="project-card">
+            <p class="project-index">Project 02</p>
+            <h3>Is Helsinki getting warmer?</h3>
+            <p class="project-meta">20 years of hourly temperature data (2006–2025)</p>
+            <p class="project-desc">Statistical analysis of hourly FMI observations from Helsinki Kaisaniemi: data quality checks, linear and robust trend tests, seasonal and extreme-day analysis, and a cautious extrapolation to 2030.</p>
+            <p class="project-result">The annual mean rose by about 0.065 °C per year (p = 0.033), though the size of the trend is uncertain.</p>
+            <ul class="chips">
+              <li>Python</li>
+              <li>pandas</li>
+              <li>NumPy</li>
+              <li>SciPy</li>
+              <li>Matplotlib</li>
+              <li>JupyterLab</li>
+            </ul>
+            <div class="buttons">
+              <a class="btn btn-light" href="https://github.com/Maryta89/helsinki-temperature-analysis" target="_blank" rel="noopener">View repository</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <p class="project-index">Project 03</p>
+            <h3>Helsinki bike-sharing trips</h3>
+            <p class="project-meta">524,000+ trips, April 2021</p>
+            <p class="project-desc">Analysis of a large bike-sharing dataset from Helsinki: trip duration, covered distance, the most used departure and return stations, and the number of trips per day.</p>
+            <ul class="chips">
+              <li>Python</li>
+              <li>Data cleaning</li>
+              <li>Exploratory analysis</li>
+            </ul>
+            <div class="buttons">
+              <!-- Add your repository link below, then remove the comment marks:
+              <a class="btn btn-light" href="PUT-REPOSITORY-LINK-HERE" target="_blank" rel="noopener">View repository</a>
+              -->
+            </div>
+          </article>
+
+          <article class="project-card">
+            <p class="project-index">Project 04</p>
+            <h3>Student performance analytics</h3>
+            <p class="project-meta">Python, Plotly and an interactive dashboard</p>
+            <p class="project-desc">Analysis of how exam scores relate to study hours, attendance, sleep, tutoring sessions, physical activity and previous scores, with an interactive student dashboard.</p>
+            <ul class="chips">
+              <li>Python</li>
+              <li>Plotly</li>
+              <li>Dash</li>
+              <li>Correlation analysis</li>
+            </ul>
+            <div class="buttons">
+              <!-- Add your repository link below, then remove the comment marks:
+              <a class="btn btn-light" href="PUT-REPOSITORY-LINK-HERE" target="_blank" rel="noopener">View repository</a>
+              -->
+            </div>
+          </article>
+
+          <article class="project-card">
+            <p class="project-index">Project 05</p>
+            <h3>Diabetes dataset: cleaning and visualization</h3>
+            <p class="project-meta">Exploratory data analysis with Python</p>
+            <p class="project-desc">Cleaning and visualizing a diabetes dataset: glucose distribution, blood pressure and BMI compared with diagnosed diabetes, and differences between groups.</p>
+            <ul class="chips">
+              <li>Python</li>
+              <li>Data cleaning</li>
+              <li>Visualization</li>
+            </ul>
+            <div class="buttons">
+              <!-- Add your repository link below, then remove the comment marks:
+              <a class="btn btn-light" href="PUT-REPOSITORY-LINK-HERE" target="_blank" rel="noopener">View repository</a>
+              -->
+            </div>
+          </article>
+
+          <article class="project-card">
+            <p class="project-index">Project 06</p>
+            <h3>From data to decisions</h3>
+            <p class="project-meta">A real-world Power BI project</p>
+            <p class="project-desc">A Power BI project that transforms raw data into a dashboard for strategic decision-making.</p>
+            <ul class="chips">
+              <li>Power BI</li>
+              <li>Dashboard</li>
+              <li>Data visualization</li>
+            </ul>
+            <div class="buttons">
+              <!-- Add your repository or report link below, then remove the comment marks:
+              <a class="btn btn-light" href="PUT-LINK-HERE" target="_blank" rel="noopener">View project</a>
+              -->
+            </div>
+          </article>
+
+        </div>
+
+        <div class="back-wrap">
+          <a class="btn btn-light" href="index.html">← Back to home</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="container">
+        <div class="contact-bar" style="margin-top: 0; border-top: none; padding-top: 0;">
+          <span>© 2026 Maryam Talebzadeh</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
