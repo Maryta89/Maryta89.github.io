@@ -68,6 +68,9 @@ nav .nav-inner {
   align-items: center;
   padding-top: 8px;
   padding-bottom: 8px;
+  max-width: none;
+  padding-left: 40px;
+  padding-right: 40px;
 }
 
 /* Logo on the left, name next to it */
