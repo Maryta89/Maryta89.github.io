@@ -53,6 +53,180 @@
       background: var(--beige);
     }
 
+    /* ---------- Full-width detailed project card ---------- */
+
+    .project-wide {
+      background: var(--card);
+      border: 1px solid var(--beige);
+      border-radius: 28px;
+      padding: 44px 44px 40px;
+      margin-bottom: 24px;
+    }
+
+    .project-wide .project-index {
+      color: var(--accent);
+    }
+
+    .project-wide h2 {
+      font-size: 40px;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .project-wide .project-meta {
+      color: var(--accent);
+      margin: 0 0 18px;
+    }
+
+    .project-wide .project-desc {
+      color: var(--muted);
+      max-width: 820px;
+      margin: 0 0 30px;
+    }
+
+    .block-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 16px;
+    }
+
+    /* Error numbers */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--panel);
+      border-top: 6px solid #2FA36B;
+      border-radius: 18px;
+      padding: 18px 20px 20px;
+    }
+
+    .kpi.naive {
+      border-top-color: #8A8F96;
+    }
+
+    .kpi-name {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      margin: 0 0 10px;
+      min-height: 34px;
+    }
+
+    .kpi-value {
+      font-family: var(--serif);
+      font-size: 38px;
+      line-height: 1;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .kpi-note {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    /* Charts */
+    .figure {
+      margin: 0 0 30px;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--panel);
+      background: #ffffff;
+    }
+
+    .figure figcaption {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .wide-result {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--text);
+      border-left: 3px solid #2FA36B;
+      padding-left: 18px;
+      margin: 10px 0 36px;
+    }
+
+    /* Limitations / Data / How to run */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--panel);
+      border-radius: 18px;
+      padding: 22px 24px 24px;
+    }
+
+    .info-box .block-title {
+      margin-bottom: 12px;
+    }
+
+    .info-box p,
+    .info-box li {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .info-box p { margin: 0; }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .info-box li { padding: 2px 0; }
+
+    .code-line {
+      display: block;
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--navy);
+      color: var(--bg);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 0 0 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .project-wide .chips {
+      margin-bottom: 28px;
+    }
+
+    .project-wide .chips li {
+      color: var(--text);
+      border-color: var(--beige);
+    }
+
+    /* ---------- Small project cards ---------- */
+
     .project-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -122,6 +296,17 @@
       border-color: var(--accent);
     }
 
+    .projects-page .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .projects-page .btn-outline:hover {
+      background: var(--text);
+      color: var(--bg);
+    }
+
     .back-wrap {
       margin-top: 56px;
       display: flex;
@@ -132,6 +317,12 @@
       .page-head { padding-top: 30px; padding-bottom: 50px; }
       .page-title { font-size: 46px; }
       .projects.projects-page { padding-top: 60px; padding-bottom: 70px; }
+      .project-wide { padding: 28px 22px 28px; }
+      .project-wide h2 { font-size: 30px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-value { font-size: 32px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .wide-result { font-size: 19px; }
       .project-grid { grid-template-columns: 1fr; }
       .project-card { padding: 28px 24px 28px; }
       .project-card h3 { font-size: 26px; }
@@ -170,26 +361,89 @@
 
         <p class="section-label">All projects</p>
 
-        <div class="project-grid">
+        <!-- ================= PROJECT 01 (full detail) ================= -->
+        <article class="project-wide" id="project-1">
 
-          <article class="project-card">
-            <p class="project-index">Project 01</p>
-            <h3>Can a simple ARIMA model beat “right now repeated”?</h3>
-            <p class="project-meta">24-hour temperature forecasting experiment, Jyväskylä</p>
-            <p class="project-desc">A forecasting experiment on hourly temperature data from the Finnish Meteorological Institute open data, comparing ARIMA models with a naive baseline that repeats the last value.</p>
-            <p class="project-result">ARIMA was about 20% better than repeating the last value, but the two best models were practically equal.</p>
-            <ul class="chips">
-              <li>Python</li>
-              <li>ARIMA</li>
-              <li>Time series</li>
-              <li>FMI open data</li>
-            </ul>
-            <div class="buttons">
-              <!-- Add your repository link below, then remove the comment marks:
-              <a class="btn btn-light" href="PUT-REPOSITORY-LINK-HERE" target="_blank" rel="noopener">View repository</a>
-              -->
+          <p class="project-index">Project 01</p>
+          <h2>Short-term temperature forecasting for Jyväskylä with ARIMA</h2>
+          <p class="project-meta">24-hour temperature forecasting experiment, Jyväskylä</p>
+          <p class="project-desc">Can a simple ARIMA model forecast the next 24 hours of temperature better than the simplest guess, “repeat the last value”? Tested on hourly measured temperature in Jyväskylä, 14 Nov – 14 Dec 2026, on each of the last 7 days.</p>
+
+          <p class="block-title">Mean absolute error over 7 test days</p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <p class="kpi-name">ARIMA(1,1,1)x(1,0,0,24)</p>
+              <p class="kpi-value">0.98 °C</p>
+              <p class="kpi-note">20% lower</p>
             </div>
-          </article>
+            <div class="kpi">
+              <p class="kpi-name">ARIMA(2,1,0)</p>
+              <p class="kpi-value">0.99 °C</p>
+              <p class="kpi-note">19% lower</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-name">ARIMA(2,1,0)x(0,1,1,24)</p>
+              <p class="kpi-value">1.16 °C</p>
+              <p class="kpi-note">6% lower</p>
+            </div>
+            <div class="kpi naive">
+              <p class="kpi-name">Naive: last value</p>
+              <p class="kpi-value">1.22 °C</p>
+              <p class="kpi-note">baseline</p>
+            </div>
+          </div>
+
+          <p class="block-title">Charts</p>
+
+          <figure class="figure">
+            <img src="linkedin_main.png" alt="24 h temperature forecast, Jyväskylä: ARIMA vs. repeating the last value. Average error per model and error on each test day.">
+            <figcaption>24 h temperature forecast, Jyväskylä: ARIMA vs. repeating the last value. Left: average error. Right: error on each test day.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="linkedin_forecast.png" alt="One day ahead: the forecast stays near the last value and the interval is wide.">
+            <figcaption>One day ahead: the forecast stays near the last value and the interval is wide.</figcaption>
+          </figure>
+
+          <p class="wide-result">The two best models were about 20% better than the naive forecast.</p>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <p class="block-title">Limitations</p>
+              <ul>
+                <li>One month, one station, winter weather only.</li>
+                <li>The two best models are practically equal (0.01 °C difference).</li>
+                <li>Forecasts are almost flat. Sudden weather changes are not predicted.</li>
+                <li>Seven test days is a small sample.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <p class="block-title">Data</p>
+              <p>Finnish Meteorological Institute open data (hourly 2 m temperature). The notebook downloads it with fixed dates, so results are reproducible. A copy is saved in fmi_jyvaskyla_hourly.csv.</p>
+            </div>
+            <div class="info-box">
+              <p class="block-title">How to run</p>
+              <code class="code-line">pip install -r requirements.txt</code>
+              <p>Then open jyvaskyla_arima.ipynb and run all cells.</p>
+            </div>
+          </div>
+
+          <ul class="chips">
+            <li>Python</li>
+            <li>ARIMA</li>
+            <li>Time series</li>
+            <li>FMI open data</li>
+          </ul>
+
+          <div class="buttons">
+            <a class="btn btn-light" href="https://github.com/Maryta89/jyvaskyla-temperature-arima" target="_blank" rel="noopener">View repository</a>
+            <a class="btn btn-outline" href="https://github.com/Maryta89/jyvaskyla-temperature-arima/blob/main/jyvaskyla_arima.ipynb" target="_blank" rel="noopener">View notebook</a>
+          </div>
+
+        </article>
+
+        <!-- ================= OTHER PROJECTS ================= -->
+        <div class="project-grid">
 
           <article class="project-card">
             <p class="project-index">Project 02</p>
