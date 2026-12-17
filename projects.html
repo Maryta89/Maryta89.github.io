@@ -45,10 +45,11 @@
       padding-bottom: 100px;
     }
 
-        /* Wider content area for the projects section (equal on both sides) */
+    /* Wider content area for the projects section (equal on both sides) */
     .projects.projects-page .container {
       max-width: 1300px;
-    } 
+    }
+
     .projects.projects-page .section-label {
       color: var(--accent);
     }
@@ -98,7 +99,7 @@
       margin: 0 0 16px;
     }
 
-    /* Error numbers */
+    /* Error numbers / key numbers */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -229,6 +230,169 @@
       border-color: var(--beige);
     }
 
+    /* ---------- Extra pieces for the detailed cards ---------- */
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 28px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: var(--bg);
+      border: 1px solid var(--panel);
+    }
+
+    .data-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: left;
+      color: var(--accent);
+      background: var(--panel);
+      padding: 10px 16px;
+    }
+
+    .data-table td {
+      padding: 10px 16px;
+      border-top: 1px solid var(--panel);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: rgba(230, 222, 208, 0.25);
+    }
+
+    .data-table td.muted-cell {
+      color: var(--muted);
+    }
+
+    .table-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin: -14px 0 28px;
+    }
+
+    .num-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .num-list li {
+      font-size: 15px;
+      color: var(--muted);
+      padding: 3px 0;
+    }
+
+    .plain-list {
+      margin: 0 0 28px;
+      padding-left: 20px;
+    }
+
+    .plain-list li {
+      font-size: 15px;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .plain-list li strong {
+      color: var(--text);
+    }
+
+    .project-wide code.inline {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+
+    pre.code-block {
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.6;
+      background: var(--navy);
+      color: var(--bg);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 0 0 16px;
+      overflow-x: auto;
+    }
+
+    /* Collapsible sections */
+    details.fold {
+      background: var(--bg);
+      border: 1px solid var(--panel);
+      border-radius: 18px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    details.fold summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      font-family: var(--serif);
+      font-size: 21px;
+      color: var(--text);
+    }
+
+    details.fold summary::-webkit-details-marker { display: none; }
+
+    details.fold summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 22px;
+      color: #2FA36B;
+      transition: transform 0.2s;
+    }
+
+    details.fold[open] summary::after {
+      content: "–";
+    }
+
+    details.fold[open] summary {
+      border-bottom: 1px solid var(--panel);
+    }
+
+    .fold-body {
+      padding: 22px 24px 8px;
+    }
+
+    .fold-body > p {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 20px;
+    }
+
+    .fold-body .block-title {
+      margin-top: 8px;
+    }
+
+    .fold-body a {
+      color: var(--accent);
+    }
+
+    .folds {
+      margin-bottom: 32px;
+    }
+
     /* ---------- Small project cards ---------- */
 
     .project-grid {
@@ -326,7 +490,10 @@
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .kpi-value { font-size: 32px; }
       .info-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
       .wide-result { font-size: 19px; }
+      details.fold summary { font-size: 18px; padding: 16px 18px; }
+      .fold-body { padding: 18px 18px 6px; }
       .project-grid { grid-template-columns: 1fr; }
       .project-card { padding: 28px 24px 28px; }
       .project-card h3 { font-size: 26px; }
@@ -446,27 +613,293 @@
 
         </article>
 
+        <!-- ================= PROJECT 02 (full detail) ================= -->
+        <article class="project-wide" id="project-2">
+
+          <p class="project-index">Project 02</p>
+          <h2>Is Helsinki getting warmer?</h2>
+          <p class="project-meta">20 years of hourly temperature data (2006–2025)</p>
+          <p class="project-desc">Statistical analysis of hourly FMI observations from Helsinki Kaisaniemi: data quality checks, linear and robust trend tests, seasonal and extreme-day analysis, and a cautious extrapolation to 2030.</p>
+
+          <p class="wide-result" style="margin-top: 0;">The annual mean rose by about 0.065 °C per year (p = 0.033), though the size of the trend is uncertain.</p>
+
+          <div class="info-box" style="margin-bottom: 40px;">
+            <p class="block-title">Research questions</p>
+            <ol class="num-list">
+              <li>Has the annual mean temperature in Helsinki changed between 2006 and 2025?</li>
+              <li>Are the trends visible in individual seasons?</li>
+              <li>Are extreme days (frost days, very cold days, warm days) becoming more or less frequent?</li>
+              <li>What does a simple linear extrapolation say about 2026-2030, and how uncertain is it?</li>
+            </ol>
+          </div>
+
+          <p class="block-title">Main results</p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <p class="kpi-name">Linear trend of annual mean</p>
+              <p class="kpi-value">+0.065 °C</p>
+              <p class="kpi-note">per year (about +0.65 °C/decade)</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-name">Significance (linear regression)</p>
+              <p class="kpi-value">p = 0.033</p>
+              <p class="kpi-note">R² = 0.23</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-name">Theil-Sen slope (95 % range)</p>
+              <p class="kpi-value">0.059 °C</p>
+              <p class="kpi-note">per year (0.005 to 0.134)</p>
+            </div>
+            <div class="kpi naive">
+              <p class="kpi-name">2030 extrapolation</p>
+              <p class="kpi-value">about 8.0 °C</p>
+              <p class="kpi-note">95 % interval 6.3 to 9.8 °C</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Metric</th><th>Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Linear trend of annual mean</td><td>+0.065 °C/year (about +0.65 °C/decade)</td></tr>
+                <tr><td>Significance (linear regression)</td><td>p = 0.033, R² = 0.23</td></tr>
+                <tr><td>Kendall tau / p-value</td><td>0.347 / 0.034</td></tr>
+                <tr><td>Theil-Sen slope (95 % range)</td><td>0.059 °C/year (0.005 to 0.134)</td></tr>
+                <tr><td>Mean 2006-2015 vs 2016-2025</td><td>6.82 °C vs 7.39 °C (difference 0.57 °C, Welch t-test p = 0.114)</td></tr>
+                <tr><td>Warmest / coldest year</td><td>2020 (8.66 °C) / 2010 (5.10 °C)</td></tr>
+                <tr><td>2030 extrapolation</td><td>about 8.0 °C, 95 % prediction interval 6.3 to 9.8 °C</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <p class="block-title">Seasonal trends per decade (none significant on its own)</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Season</th><th>Trend (°C/decade)</th><th>p-value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Winter</td><td>1.00</td><td>0.307</td></tr>
+                    <tr><td>Spring</td><td>0.58</td><td>0.099</td></tr>
+                    <tr><td>Autumn</td><td>0.56</td><td>0.165</td></tr>
+                    <tr><td>Summer</td><td>0.49</td><td>0.235</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <p class="block-title">Extreme days (hourly data, own thresholds)</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Indicator</th><th>Change per decade</th><th>p-value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Frost days (daily min &lt; 0 °C)</td><td>-3.99 days</td><td>0.660</td></tr>
+                    <tr><td>Very cold days (daily min &lt;= -20 °C)</td><td>-2.32 days</td><td>0.024</td></tr>
+                    <tr><td>Warm days (daily max &gt;= 25 °C)</td><td>+4.26 days</td><td>0.256</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <p class="block-title">Figures</p>
+
+          <figure class="figure">
+            <img src="annual_mean_trend.png" alt="Helsinki Kaisaniemi: annual mean temperature 2006-2025 with linear trend">
+            <figcaption><strong>Annual mean temperature with linear trend, 2006-2025.</strong> The dashed line is the least squares trend (+0.065 °C/year). Single years such as 2010 (coldest) and 2020 (warmest) deviate strongly from it.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="seasonal_mean.png" alt="Seasonal mean temperature by year, Helsinki Kaisaniemi">
+            <figcaption><strong>Seasonal mean temperature by year.</strong> Winter varies the most between years, which is why its steepest trend (1.0 °C/decade) is still not statistically significant.</figcaption>
+          </figure>
+
+          <div class="info-box" style="margin-bottom: 32px;">
+            <p class="block-title">How to read these results</p>
+            <ul>
+              <li>The upward trend in the annual mean is statistically significant at the 0.05 level, and two robust methods (Kendall, Theil-Sen) agree with the regression.</li>
+              <li>The trend explains only about 23 % of the year-to-year variation. The residual standard deviation (0.72 °C) is larger than the expected 5-year change (about 0.3 °C).</li>
+              <li>The lower end of the Theil-Sen range is close to zero, so the size of the trend is uncertain even though its direction is consistently positive.</li>
+              <li>The difference between the two decades is not statistically significant.</li>
+              <li>The extrapolation is a statistical projection of a straight line, <strong>not</strong> a climate forecast.</li>
+              <li>Only one result among the extreme-day tests has p &lt; 0.05, and several tests were run without correction. It should be treated as exploratory.</li>
+            </ul>
+          </div>
+
+          <div class="info-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="info-box">
+              <p class="block-title">Data</p>
+              <ul>
+                <li>Source: FMI open data, station Helsinki Kaisaniemi, 1.1.2006 - 31.12.2025</li>
+                <li>Variables: hourly average, maximum and minimum temperature (°C)</li>
+                <li>Size: 174,998 rows, 8 columns</li>
+                <li>License: CC BY 4.0, see the attribution section below.</li>
+                <li>The raw file is not included. Download it from the FMI observation download service for Helsinki Kaisaniemi, 1.1.2006 - 31.12.2025, hourly temperature.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <p class="block-title">Limitations</p>
+              <ul>
+                <li>Single station and only 20 years of data. A trend of this length is sensitive to individual years (for example the cold 2010).</li>
+                <li>Linear model only. Residual autocorrelation and other regression assumptions were not tested.</li>
+                <li>No correction for multiple testing.</li>
+                <li>The December assignment in the seasonal analysis means winter 2006 contains only January and February of that year.</li>
+                <li>Extreme-day thresholds are the author's own definitions and not the official FMI definitions. Annual counts of very cold days are small, so a linear fit is only approximate.</li>
+                <li>Station relocation, urban heat island effects and instrument changes were not examined.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="block-title">Details</p>
+          <div class="folds">
+
+            <details class="fold">
+              <summary>Data quality findings</summary>
+              <div class="fold-body">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Check</th><th>Result</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Expected hourly rows (full calendar)</td><td>175,320</td></tr>
+                      <tr><td>Actual rows</td><td>174,998</td></tr>
+                      <tr><td>Missing hours</td><td>322 (about 0.2 %), largest gaps in 2013 (86 h), 2012 (57 h), 2011 (36 h)</td></tr>
+                      <tr><td>Non-numeric temperature values</td><td>only <code class="inline">-</code> (missing), converted to NaN</td></tr>
+                      <tr><td>Missing temperature values</td><td>23 (average), 32 (maximum), 12 (minimum)</td></tr>
+                      <tr><td>Invalid dates</td><td>0</td></tr>
+                      <tr><td>Duplicate timestamps</td><td>20, one per year, always 03:00 on the last Sunday of October (end of daylight saving time)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>The duplicate timestamps are two genuine measurements with different values, so they were kept. The spring clock change removes one local hour per year, which explains part of the missing hours.</p>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Repository structure and code walkthrough</summary>
+              <div class="fold-body">
+                <p class="block-title">Repository structure</p>
+<pre class="code-block">Notebooks/             01_Data_Inspection.ipynb
+Processed/             annual, monthly and seasonal mean temperature csv files
+RAW/                   place the original FMI csv file here (not included, see data section)
+annual_mean_trend.png  chart used in this README
+seasonal_mean.png      chart used in this README
+README.md</pre>
+                <p>The notebook finds the data with relative paths, so the folder <code class="inline">RAW</code> must be located next to the folder <code class="inline">Notebooks</code>.</p>
+
+                <p class="block-title" style="margin-top: 24px;">Code walkthrough</p>
+                <p>The analysis is one notebook, <code class="inline">01_Data_Inspection.ipynb</code>, organized in eight stages.</p>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Stage</th><th>What the code does</th><th>Why</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>1. Environment check</td><td>Imports libraries and prints their versions</td><td class="muted-cell">Documents the environment for reproducibility. Absolute paths are not printed.</td></tr>
+                      <tr><td>2. File discovery</td><td>Uses <code class="inline">pathlib</code> to look only in <code class="inline">RAW</code> for csv files</td><td class="muted-cell">A recursive search also found a Jupyter checkpoint copy of the same file.</td></tr>
+                      <tr><td>3. Raw inspection</td><td>Prints the first 20 lines with encoding <code class="inline">utf-8-sig</code></td><td class="muted-cell">Checks the header, delimiter and encoding before parsing.</td></tr>
+                      <tr><td>4. Loading</td><td><code class="inline">pd.read_csv(..., low_memory=False)</code> and a dtype check</td><td class="muted-cell">Avoids mixed-type warnings. All three temperature columns were loaded as text.</td></tr>
+                      <tr><td>5. Completeness</td><td>Compares actual rows per year with 8,760 (8,784 in leap years) using <code class="inline">calendar.isleap</code></td><td class="muted-cell">Quantifies missing hours per year instead of assuming a complete series.</td></tr>
+                      <tr><td>6. Cleaning</td><td><code class="inline">pd.to_numeric(errors="coerce")</code> for temperatures and a combined <code class="inline">datetime</code> column</td><td class="muted-cell">Turns <code class="inline">-</code> into NaN. Missing values are skipped by pandas when averaging.</td></tr>
+                      <tr><td>7. Duplicate check</td><td>Inspects duplicated timestamps by month and year</td><td class="muted-cell">Shows they come from the autumn clock change, so they are not errors.</td></tr>
+                      <tr><td>8. Aggregation and statistics</td><td>Annual, monthly and seasonal means, trend tests, extrapolation, extremes</td><td class="muted-cell">See below.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Statistical methods and design decisions</summary>
+              <div class="fold-body">
+                <p class="block-title">Statistical methods</p>
+                <ul class="plain-list">
+                  <li><strong>Annual mean:</strong> simple mean of valid hourly values per year. This can differ slightly from the official FMI mean, which is calculated by its own method.</li>
+                  <li><strong>Linear trend:</strong> ordinary least squares with <code class="inline">scipy.stats.linregress</code> (slope, R², p-value, standard error).</li>
+                  <li><strong>Robust trend tests:</strong> Kendall tau (<code class="inline">kendalltau</code>) and Theil-Sen slope with confidence range (<code class="inline">theilslopes</code>). Neither assumes normally distributed residuals.</li>
+                  <li><strong>Extrapolation:</strong> the 95 % prediction interval is calculated manually as <code class="inline">t * s * sqrt(1 + 1/n + (x0 - mean(x))^2 / Sxx)</code>, where <code class="inline">s</code> is the residual standard deviation and <code class="inline">t</code> comes from the t-distribution with n-2 degrees of freedom. The interval widens the further the year is from the observed period.</li>
+                  <li><strong>Two-decade comparison:</strong> Welch t-test (unequal variances) between 2006-2015 and 2016-2025.</li>
+                  <li><strong>Seasons:</strong> winter = December-February, spring = March-May, summer = June-August, autumn = September-November. December is assigned to the same calendar year, not to the following winter.</li>
+                  <li><strong>Extreme days:</strong> daily minimum and maximum are taken from the hourly minimum and maximum columns, then counted per year and tested with linear regression.</li>
+                </ul>
+
+                <p class="block-title">Design decisions</p>
+                <ul class="plain-list">
+                  <li>Duplicate timestamps were kept, not deleted, because they are valid observations.</li>
+                  <li>Missing values were not interpolated. The share of missing data is small (about 0.2 %), and interpolation would add values that were never measured.</li>
+                  <li>Outputs of the notebook contain no absolute file paths.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Possible next steps</summary>
+              <div class="fold-body">
+                <ul class="plain-list">
+                  <li>Compare with other FMI stations (for example a coastal or inland station).</li>
+                  <li>Moving average and change-point analysis.</li>
+                  <li>Seasonal Mann-Kendall test and correction for multiple testing.</li>
+                  <li>Daily temperature range (day vs night temperature).</li>
+                  <li>Compare the result with published FMI climate statistics.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>How to run, tools and data attribution</summary>
+              <div class="fold-body">
+                <p class="block-title">How to run</p>
+                <ol class="num-list" style="margin-bottom: 16px;">
+                  <li>Clone the repository or download it as a zip file.</li>
+                  <li>Install the requirements:</li>
+                </ol>
+                <code class="code-line">pip install pandas numpy scipy matplotlib jupyterlab</code>
+                <ol class="num-list" start="3" style="margin-bottom: 16px;">
+                  <li>Place the FMI csv file in <code class="inline">RAW/</code> (only one csv file in this folder).</li>
+                  <li>Open <code class="inline">Notebooks/01_Data_Inspection.ipynb</code> in JupyterLab.</li>
+                  <li>Run <code class="inline">Kernel &gt; Restart Kernel and Run All Cells</code>.</li>
+                </ol>
+                <p>Tested with Python 3.12, pandas 2.3, NumPy 2.3.</p>
+
+                <p class="block-title" style="margin-top: 24px;">Tools</p>
+                <p>Python, pandas, NumPy, SciPy, Matplotlib, JupyterLab</p>
+
+                <p class="block-title" style="margin-top: 24px;">Data source and attribution</p>
+                <p>Observation data: Finnish Meteorological Institute (FMI) open data, station Helsinki Kaisaniemi, 1.1.2006 - 31.12.2025. The data is licensed under the Creative Commons Attribution 4.0 International license (CC BY 4.0): <a href="https://en.ilmatieteenlaitos.fi/open-data-licence" target="_blank" rel="noopener">https://en.ilmatieteenlaitos.fi/open-data-licence</a></p>
+                <p>The data was downloaded from the FMI observation download service. The analysis in this repository was done by the author and is not an official FMI product.</p>
+
+                <p class="block-title" style="margin-top: 24px;">Author</p>
+                <p><strong>Maryam Talebzadeh</strong><br>Data analytics portfolio: <a href="https://github.com/Maryta89" target="_blank" rel="noopener">Maryta89 on GitHub</a></p>
+              </div>
+            </details>
+
+          </div>
+
+          <ul class="chips">
+            <li>Python</li>
+            <li>pandas</li>
+            <li>NumPy</li>
+            <li>SciPy</li>
+            <li>Matplotlib</li>
+            <li>JupyterLab</li>
+          </ul>
+
+          <div class="buttons">
+            <a class="btn btn-light" href="https://github.com/Maryta89/helsinki-temperature-analysis" target="_blank" rel="noopener">View repository</a>
+            <a class="btn btn-outline" href="https://github.com/Maryta89/helsinki-temperature-analysis/blob/main/Notebooks/01_Data_Inspection.ipynb" target="_blank" rel="noopener">View notebook</a>
+          </div>
+
+        </article>
+
         <!-- ================= OTHER PROJECTS ================= -->
         <div class="project-grid">
-
-          <article class="project-card">
-            <p class="project-index">Project 02</p>
-            <h3>Is Helsinki getting warmer?</h3>
-            <p class="project-meta">20 years of hourly temperature data (2006–2025)</p>
-            <p class="project-desc">Statistical analysis of hourly FMI observations from Helsinki Kaisaniemi: data quality checks, linear and robust trend tests, seasonal and extreme-day analysis, and a cautious extrapolation to 2030.</p>
-            <p class="project-result">The annual mean rose by about 0.065 °C per year (p = 0.033), though the size of the trend is uncertain.</p>
-            <ul class="chips">
-              <li>Python</li>
-              <li>pandas</li>
-              <li>NumPy</li>
-              <li>SciPy</li>
-              <li>Matplotlib</li>
-              <li>JupyterLab</li>
-            </ul>
-            <div class="buttons">
-              <a class="btn btn-light" href="https://github.com/Maryta89/helsinki-temperature-analysis" target="_blank" rel="noopener">View repository</a>
-            </div>
-          </article>
 
           <article class="project-card">
             <p class="project-index">Project 03</p>
