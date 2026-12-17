@@ -37,9 +37,20 @@
       margin: 0;
     }
 
-    .projects-page {
+    /* Light background for the projects section */
+    .projects.projects-page {
+      background: var(--panel);
+      color: var(--text);
       padding-top: 90px;
       padding-bottom: 100px;
+    }
+
+    .projects.projects-page .section-label {
+      color: var(--accent);
+    }
+
+    .projects.projects-page .section-label::after {
+      background: var(--beige);
     }
 
     .project-grid {
@@ -51,8 +62,8 @@
     .project-card {
       display: flex;
       flex-direction: column;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(245, 240, 232, 0.16);
+      background: var(--card);
+      border: 1px solid var(--beige);
       border-radius: 28px;
       padding: 36px 34px 34px;
       transition: transform 0.25s, border-color 0.25s;
@@ -60,30 +71,55 @@
 
     .project-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(194, 220, 196, 0.6);
+      border-color: #2FA36B;
+    }
+
+    .project-card .project-index {
+      color: var(--accent);
     }
 
     .project-card h3 {
       font-size: 30px;
       line-height: 1.1;
-      color: var(--bg);
+      color: var(--text);
       margin-bottom: 10px;
     }
 
     .project-card .project-meta {
+      color: var(--accent);
       margin-bottom: 16px;
     }
 
     .project-card .project-desc {
+      color: var(--muted);
       flex-grow: 1;
     }
 
     .project-card .project-result {
       font-size: 18px;
+      color: var(--text);
+      border-left-color: #2FA36B;
     }
 
     .project-card .chips {
       margin-bottom: 24px;
+    }
+
+    .project-card .chips li {
+      color: var(--text);
+      border-color: var(--beige);
+    }
+
+    /* Buttons on the light background */
+    .projects-page .btn-light {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .projects-page .btn-light:hover {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     .back-wrap {
@@ -95,7 +131,7 @@
     @media (max-width: 860px) {
       .page-head { padding-top: 30px; padding-bottom: 50px; }
       .page-title { font-size: 46px; }
-      .projects-page { padding-top: 60px; padding-bottom: 70px; }
+      .projects.projects-page { padding-top: 60px; padding-bottom: 70px; }
       .project-grid { grid-template-columns: 1fr; }
       .project-card { padding: 28px 24px 28px; }
       .project-card h3 { font-size: 26px; }
