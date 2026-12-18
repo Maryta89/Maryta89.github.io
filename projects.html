@@ -885,25 +885,261 @@ README.md</pre>
 
         </article>
 
-        <!-- ================= OTHER PROJECTS ================= -->
-        <div class="project-grid">
+        <!-- ================= PROJECT 03 (full detail) ================= -->
+        <article class="project-wide" id="project-3">
 
-          <article class="project-card">
-            <p class="project-index">Project 03</p>
-            <h3>Helsinki bike-sharing trips</h3>
-            <p class="project-meta">524,000+ trips, April 2021</p>
-            <p class="project-desc">Analysis of a large bike-sharing dataset from Helsinki: trip duration, covered distance, the most used departure and return stations, and the number of trips per day.</p>
-            <ul class="chips">
-              <li>Python</li>
-              <li>Data cleaning</li>
-              <li>Exploratory analysis</li>
-            </ul>
-            <div class="buttons">
-              <!-- Add your repository link below, then remove the comment marks:
-              <a class="btn btn-light" href="PUT-REPOSITORY-LINK-HERE" target="_blank" rel="noopener">View repository</a>
-              -->
+          <p class="project-index">Project 03</p>
+          <h2>City bike trips in the Helsinki region</h2>
+          <p class="project-meta">520,490 trips after cleaning, April 2021</p>
+          <p class="project-desc">Exploratory analysis of city bike trips in Helsinki and Espoo in April 2021: data cleaning with documented thresholds, trip duration and distance, the most used stations, and the number of trips per day.</p>
+
+          <p class="wide-result" style="margin-top: 0;">The typical trip lasted about 12 minutes and covered about 2.2 km (medians). The busiest day, 17 April, had about seven times as many trips as the quietest day, 5 April.</p>
+
+          <div class="info-box" style="margin-bottom: 40px;">
+            <p class="block-title">Research questions</p>
+            <ol class="num-list">
+              <li>How long and how far is a typical trip?</li>
+              <li>Which stations are used most for starting and ending trips?</li>
+              <li>How does the number of trips change from day to day during the month?</li>
+              <li>How much does data cleaning change the results?</li>
+            </ol>
+          </div>
+
+          <p class="block-title">Main results</p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <p class="kpi-name">Trips after cleaning</p>
+              <p class="kpi-value">520,490</p>
+              <p class="kpi-note">from 548,350 rows (5.1 % removed)</p>
             </div>
-          </article>
+            <div class="kpi">
+              <p class="kpi-name">Median trip duration</p>
+              <p class="kpi-value">11.9 min</p>
+              <p class="kpi-note">mean 14.5 min</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-name">Median trip distance</p>
+              <p class="kpi-value">2,186 m</p>
+              <p class="kpi-note">mean 2,605 m</p>
+            </div>
+            <div class="kpi naive">
+              <p class="kpi-name">Busiest day</p>
+              <p class="kpi-value">29,674 trips</p>
+              <p class="kpi-note">17 April 2021</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <p class="block-title">Duration and distance</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Statistic</th><th>Duration (min)</th><th>Distance (m)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Mean</td><td>14.53</td><td>2,605</td></tr>
+                    <tr><td>Median</td><td>11.88</td><td>2,186</td></tr>
+                    <tr><td>95th percentile</td><td>28.55</td><td>5,852</td></tr>
+                    <tr><td>99th percentile</td><td>55.13</td><td>7,927</td></tr>
+                    <tr><td>Maximum</td><td>597.52</td><td>107,000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <p class="block-title">Trips per day</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Indicator</th><th>Value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Average per day</td><td>17,350 trips</td></tr>
+                    <tr><td>Busiest day</td><td>17 April: 29,674 trips</td></tr>
+                    <tr><td>Quietest day</td><td>5 April: 4,014 trips</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <p class="block-title">Top 5 departure stations</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Station</th><th>Trips</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Itämerentori</td><td>9,656</td></tr>
+                    <tr><td>Pasilan asema</td><td>7,414</td></tr>
+                    <tr><td>Kalasatama (M)</td><td>7,118</td></tr>
+                    <tr><td>Ympyrätalo</td><td>6,708</td></tr>
+                    <tr><td>Töölönlahdenkatu</td><td>5,462</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <p class="block-title">Top 5 return stations</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Station</th><th>Trips</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Itämerentori</td><td>9,886</td></tr>
+                    <tr><td>Kalasatama (M)</td><td>7,798</td></tr>
+                    <tr><td>Ympyrätalo</td><td>7,128</td></tr>
+                    <tr><td>Pasilan asema</td><td>6,294</td></tr>
+                    <tr><td>Töölönlahdenkatu</td><td>5,988</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <p class="block-title">Figures</p>
+
+          <figure class="figure">
+            <img src="bike_duration_distance.png" alt="Histograms of trip duration and covered distance, April 2021, shown up to the 99th percentile">
+            <figcaption><strong>Trip duration and covered distance.</strong> Both distributions are right-skewed. The dashed line is the median. Values above the 99th percentile are collected in the last bar.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="bike_top_stations.png" alt="Top 10 departure stations and top 10 return stations, April 2021">
+            <figcaption><strong>Top 10 departure and return stations.</strong> Itämerentori is first in both lists.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="bike_trips_per_day.png" alt="Number of city bike trips per day, April 2021">
+            <figcaption><strong>Trips per day.</strong> The highest day was 17 April and the lowest was 5 April. The reasons for the changes were not investigated.</figcaption>
+          </figure>
+
+          <div class="info-box" style="margin-bottom: 32px;">
+            <p class="block-title">How to read these results</p>
+            <ul>
+              <li>The medians describe a typical trip better than the means, because a small number of very long trips raise the means.</li>
+              <li>The duration and distance charts are cut at the 99th percentile so that the shape of the distribution is visible. The data itself was not cut.</li>
+              <li>Station counts are numbers of trip starts and trip ends. They do not show bike availability or station size.</li>
+              <li>The data has no weather, rider type or trip purpose, so none of these were analysed.</li>
+            </ul>
+          </div>
+
+          <div class="info-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="info-box">
+              <p class="block-title">Data</p>
+              <ul>
+                <li>Source: City bike stations' Origin-Destination (OD) data, trips in Helsinki and Espoo, April 2021</li>
+                <li>Maintainer: Helsinki Region Transport (HSL). Original author: City Bike Finland.</li>
+                <li>Size: 548,350 rows, 8 columns (departure and return time, station id and name, distance, duration)</li>
+                <li>License: CC BY 4.0</li>
+                <li>A copy of the April 2021 file is included in the repository as DataSet.csv.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <p class="block-title">Limitations</p>
+              <ul>
+                <li>One month only, so no conclusions about seasons or years.</li>
+                <li>The cleaning thresholds are my own choices, not official rules.</li>
+                <li>The largest removed group (21,682 rows) has zero distance or zero duration. The cause is not known from the data.</li>
+                <li>Very long trips remain after cleaning (maximum 597.5 min and 107 km).</li>
+                <li>Reasons for the busiest and quietest days were not tested.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="block-title">Details</p>
+          <div class="folds">
+
+            <details class="fold">
+              <summary>Data cleaning steps</summary>
+              <div class="fold-body">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Step</th><th>Rows removed</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Missing departure, return, distance or duration</td><td>744</td></tr>
+                      <tr><td>Zero or negative distance or duration</td><td>21,682</td></tr>
+                      <tr><td>Very short trip (under 60 s and under 100 m)</td><td>4,286</td></tr>
+                      <tr><td>Longer than 10 hours</td><td>1,148</td></tr>
+                      <tr><td><strong>Total removed</strong></td><td><strong>27,860</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>The thresholds are set at the top of the notebook (<code class="inline">MAX_DURATION_SEC</code>, <code class="inline">MIN_DURATION_SEC</code>, <code class="inline">MIN_DISTANCE_M</code>), so they can be changed and the notebook run again. The short-trip rule removes only trips that are both under 60 seconds and under 100 metres.</p>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Repository structure</summary>
+              <div class="fold-body">
+<pre class="code-block">bike_trips_analysis.ipynb   the full analysis
+DataSet.csv                 April 2021 trips (see data section)
+figures/                    charts saved by the notebook
+results/                    summary statistics and cleaning steps as csv
+requirements.txt
+README.md</pre>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Possible next steps</summary>
+              <div class="fold-body">
+                <ul class="plain-list">
+                  <li>Add FMI weather data and test whether daily trips follow temperature or rain.</li>
+                  <li>Compare weekdays and weekends and the hour of day.</li>
+                  <li>Show stations on a map using the station location file from HSL.</li>
+                  <li>Repeat the analysis for other months to see seasonal change.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>How to run, tools and data attribution</summary>
+              <div class="fold-body">
+                <p class="block-title">How to run</p>
+                <ol class="num-list" style="margin-bottom: 16px;">
+                  <li>Clone the repository or download it as a zip file.</li>
+                  <li>Install the requirements:</li>
+                </ol>
+                <code class="code-line">pip install -r requirements.txt</code>
+                <ol class="num-list" start="3" style="margin-bottom: 16px;">
+                  <li>Open <code class="inline">bike_trips_analysis.ipynb</code> in JupyterLab.</li>
+                  <li>Run <code class="inline">Kernel &gt; Restart Kernel and Run All Cells</code>.</li>
+                </ol>
+
+                <p class="block-title" style="margin-top: 24px;">Tools</p>
+                <p>Python, pandas, Matplotlib, JupyterLab</p>
+
+                <p class="block-title" style="margin-top: 24px;">Data source and attribution</p>
+                <p>Source: City bike stations' Origin-Destination (OD) data. The maintainer of the dataset is Helsingin seudun liikenne (HSL) and the original author is City Bike Finland. The data is licensed under Creative Commons Attribution 4.0 (CC BY 4.0). The analysis was done by the author and is not an official HSL or City Bike Finland product.</p>
+
+                <p class="block-title" style="margin-top: 24px;">Author</p>
+                <p><strong>Maryam Talebzadeh</strong><br>Data analytics portfolio: <a href="https://github.com/Maryta89" target="_blank" rel="noopener">Maryta89 on GitHub</a></p>
+              </div>
+            </details>
+
+          </div>
+
+          <ul class="chips">
+            <li>Python</li>
+            <li>pandas</li>
+            <li>Matplotlib</li>
+            <li>JupyterLab</li>
+            <li>Data cleaning</li>
+          </ul>
+
+          <div class="buttons">
+            <a class="btn btn-light" href="https://github.com/Maryta89/Data-Analysis-Bike-Trips" target="_blank" rel="noopener">View repository</a>
+            <a class="btn btn-outline" href="https://github.com/Maryta89/Data-Analysis-Bike-Trips/blob/master/bike_trips_analysis.ipynb" target="_blank" rel="noopener">View notebook</a>
+          </div>
+
+        </article>
 
           <article class="project-card">
             <p class="project-index">Project 04</p>
