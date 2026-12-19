@@ -1141,23 +1141,279 @@ README.md</pre>
 
         </article>
 
-          <article class="project-card">
-            <p class="project-index">Project 04</p>
-            <h3>Student performance analytics</h3>
-            <p class="project-meta">Python, Plotly and an interactive dashboard</p>
-            <p class="project-desc">Analysis of how exam scores relate to study hours, attendance, sleep, tutoring sessions, physical activity and previous scores, with an interactive student dashboard.</p>
-            <ul class="chips">
-              <li>Python</li>
-              <li>Plotly</li>
-              <li>Dash</li>
-              <li>Correlation analysis</li>
-            </ul>
-            <div class="buttons">
-              <!-- Add your repository link below, then remove the comment marks:
-              <a class="btn btn-light" href="PUT-REPOSITORY-LINK-HERE" target="_blank" rel="noopener">View repository</a>
-              -->
+        <!-- ================= PROJECT 04 (full detail) ================= -->
+        <article class="project-wide" id="project-4">
+
+          <p class="project-index">Project 04</p>
+          <h2>Student performance analytics</h2>
+          <p class="project-meta">6,607 students, 20 columns</p>
+          <p class="project-desc">Exploratory analysis of the factors related to student exam scores: correlations, group comparisons and a combined regression model. The factors include attendance, hours studied, previous scores, tutoring sessions, physical activity, sleep, gender, school type and several background factors.</p>
+
+          <p class="wide-result" style="margin-top: 0;">Attendance (r = 0.58) and hours studied (r = 0.45) had the strongest relationship with the exam score. Gender and school type showed no difference.</p>
+
+          <div class="info-box" style="margin-bottom: 40px;">
+            <p class="block-title">Research questions</p>
+            <ol class="num-list">
+              <li>Which numeric factors are most strongly related to the exam score?</li>
+              <li>How much does the score change with attendance and with hours studied?</li>
+              <li>Do categorical factors, including gender and school type, show a difference?</li>
+              <li>How much of the variation in scores do all factors explain together?</li>
+            </ol>
+          </div>
+
+          <p class="block-title">Main results</p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <p class="kpi-name">Attendance vs exam score</p>
+              <p class="kpi-value">r = 0.58</p>
+              <p class="kpi-note">R² = 0.34, +0.20 points per percentage point</p>
             </div>
-          </article>
+            <div class="kpi">
+              <p class="kpi-name">Hours studied vs exam score</p>
+              <p class="kpi-value">r = 0.45</p>
+              <p class="kpi-note">R² = 0.20, +0.29 points per hour</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-name">All factors together</p>
+              <p class="kpi-value">R² = 0.73</p>
+              <p class="kpi-note">numeric factors alone: R² = 0.60</p>
+            </div>
+            <div class="kpi naive">
+              <p class="kpi-name">Gender / school type difference</p>
+              <p class="kpi-value">&lt; 0.1 points</p>
+              <p class="kpi-note">p = 0.87 / 0.47</p>
+            </div>
+          </div>
+
+          <p class="block-title">Numeric factors</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Factor</th><th>Correlation (r)</th><th>R² (alone)</th><th>Points per unit, combined model (95 % interval)</th><th>p-value (combined model)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Attendance (%)</td><td>0.581</td><td>0.338</td><td>0.199 (0.194 to 0.203)</td><td>&lt; 0.001</td></tr>
+                <tr><td>Hours studied</td><td>0.445</td><td>0.198</td><td>0.295 (0.287 to 0.303)</td><td>&lt; 0.001</td></tr>
+                <tr><td>Previous scores</td><td>0.175</td><td>0.031</td><td>0.049 (0.045 to 0.052)</td><td>&lt; 0.001</td></tr>
+                <tr><td>Tutoring sessions</td><td>0.157</td><td>0.025</td><td>0.497 (0.457 to 0.537)</td><td>&lt; 0.001</td></tr>
+                <tr><td>Physical activity</td><td>0.028</td><td>0.001</td><td>0.188 (0.140 to 0.236)</td><td>&lt; 0.001</td></tr>
+                <tr><td>Sleep hours</td><td>-0.017</td><td>0.000</td><td>-0.001 (-0.035 to 0.032)</td><td>0.935</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <p class="block-title">Mean exam score by attendance</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Attendance</th><th>Students</th><th>Mean score</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>60-70 %</td><td>1,734</td><td>64.33</td></tr>
+                    <tr><td>71-80 %</td><td>1,689</td><td>66.43</td></tr>
+                    <tr><td>81-90 %</td><td>1,594</td><td>68.34</td></tr>
+                    <tr><td>91-100 %</td><td>1,590</td><td>70.16</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <p class="block-title">Mean exam score by group</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Group</th><th>Students</th><th>Mean score</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Female</td><td>2,793</td><td>67.24</td></tr>
+                    <tr><td>Male</td><td>3,814</td><td>67.23</td></tr>
+                    <tr><td>Private school</td><td>2,009</td><td>67.29</td></tr>
+                    <tr><td>Public school</td><td>4,598</td><td>67.21</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <p class="block-title">Categorical factors (share of score variation explained)</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Factor</th><th>Share explained</th><th>Gap between highest and lowest group mean</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Access to resources</td><td>2.9 %</td><td>1.9 points</td></tr>
+                <tr><td>Parental involvement</td><td>2.5 %</td><td>1.7 points</td></tr>
+                <tr><td>Parental education level</td><td>1.1 %</td><td>1.1 points</td></tr>
+                <tr><td>Peer influence</td><td>1.0 %</td><td>1.1 points</td></tr>
+                <tr><td>Family income</td><td>0.9 %</td><td>1.0 points</td></tr>
+                <tr><td>School type</td><td>0.0 %</td><td>0.1 points</td></tr>
+                <tr><td>Gender</td><td>0.0 %</td><td>0.0 points</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">The five largest of 13 categorical factors and the two groups of interest are shown. The full table is in the repository (results folder).</p>
+
+          <p class="block-title">Figures</p>
+
+          <figure class="figure">
+            <img src="student_correlations.png" alt="Correlation of each numeric factor with the exam score: attendance 0.58, hours studied 0.45, previous scores 0.18, tutoring sessions 0.16, physical activity 0.03, sleep hours -0.02">
+            <figcaption><strong>Correlation with the exam score.</strong> Attendance and hours studied stand out. Physical activity and sleep are close to zero when each factor is looked at alone.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="student_hours_attendance.png" alt="Scatter plots of hours studied and attendance against exam score, each with a linear trend line">
+            <figcaption><strong>Hours studied and attendance against the exam score.</strong> Each dot is one student. The orange line is the least squares trend. A small group of very high scores lies far above the rest.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="student_groups.png" alt="Distribution of exam scores and mean exam score by gender and by school type">
+            <figcaption><strong>Score distribution and group means.</strong> The distribution is right-skewed with about 90 % of scores between 62 and 72. The y axis of the two bar charts starts at 60, so the differences would look larger than they are.</figcaption>
+          </figure>
+
+          <div class="info-box" style="margin-bottom: 32px;">
+            <p class="block-title">How to read these results</p>
+            <ul>
+              <li>These are associations in observational data. They do not show that more study hours or higher attendance cause higher scores.</li>
+              <li>With 6,607 students almost every p-value is very small. The size of the effect matters more: for example, each categorical factor explains at most 3 % of the variation.</li>
+              <li>43 scores above 80 lie far from the rest. Without them the correlations are higher (attendance 0.67, hours studied 0.52), so the main correlations are rather a lower estimate.</li>
+              <li>Physical activity looks negligible alone (r = 0.03) but has a small effect in the combined model (0.19 points per unit). Sleep hours have no effect in either view.</li>
+              <li>The numeric factors are almost uncorrelated with each other (largest 0.025), so the coefficients of the combined model are close to the single-factor slopes.</li>
+              <li>The combined model explains 73 % of the variation. Exam scores are concentrated in a narrow range (standard deviation 3.9 points), so effects are small in absolute terms: from the lowest to the highest attendance group the mean score rises by about 6 points.</li>
+            </ul>
+          </div>
+
+          <div class="info-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="info-box">
+              <p class="block-title">Data</p>
+              <ul>
+                <li>File: StudentPerformanceFactors.csv, 6,607 rows and 20 columns</li>
+                <li>Numeric columns: hours studied, attendance, sleep hours, previous scores, tutoring sessions, physical activity, exam score</li>
+                <li>Categorical columns: parental involvement, access to resources, motivation level, family income, teacher quality, school type, gender and others</li>
+                <li>229 rows have a missing value in teacher quality, parental education level or distance from home. All rows are used.</li>
+                <!-- TODO: add the original source and license of the dataset here (for example "Source: ..., License: ...") -->
+                <li>A copy of the file is included in the repository.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <p class="block-title">Limitations</p>
+              <ul>
+                <li>Observational data, so no causal conclusions.</li>
+                <li>The source of the dataset and the way it was created are not verified. The factors are almost completely independent of each other, which is unusual in real school data.</li>
+                <li>One exam score is 101, above the usual maximum of 100. It was kept. The combined model leaves 50 residuals beyond three standard deviations.</li>
+                <li>Only linear relationships were tested, without interaction terms.</li>
+                <li>The unit of hours studied is not documented in the data.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="block-title">Details</p>
+          <div class="folds">
+
+            <details class="fold">
+              <summary>Data quality and cleaning</summary>
+              <div class="fold-body">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Check</th><th>Result</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Rows and columns</td><td>6,607 rows, 20 columns</td></tr>
+                      <tr><td>Duplicate rows</td><td>0</td></tr>
+                      <tr><td>Unexpected category values</td><td>none</td></tr>
+                      <tr><td>Exam score above 100</td><td>1 (score 101), kept</td></tr>
+                      <tr><td>Missing teacher quality</td><td>78</td></tr>
+                      <tr><td>Missing parental education level</td><td>90</td></tr>
+                      <tr><td>Missing distance from home</td><td>67</td></tr>
+                      <tr><td>Rows with at least one missing value</td><td>229 (3.5 %)</td></tr>
+                      <tr><td>Mean score, rows with / without missing values</td><td>66.78 / 67.25 (Welch p = 0.026)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>The rows with missing values score 0.47 points lower on average. This is statistically significant but small, so these rows were not removed. Numeric analyses use all rows. In the combined model the missing values form their own category called "Unknown". In the analysis of a single categorical factor, only the rows missing that factor are left out.</p>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Statistical methods</summary>
+              <div class="fold-body">
+                <ul class="plain-list">
+                  <li><strong>Numeric factors:</strong> Pearson correlation and simple linear regression for each factor (<code class="inline">scipy.stats.linregress</code>). Spearman correlation as a check (attendance 0.67, hours studied 0.48).</li>
+                  <li><strong>Outlier check:</strong> correlations were recalculated without the 43 scores above 80.</li>
+                  <li><strong>Categorical factors:</strong> one-way ANOVA and eta squared (share of the total variation explained by the groups).</li>
+                  <li><strong>Combined model:</strong> ordinary least squares (<code class="inline">statsmodels</code>) with the six numeric factors and the 13 categorical factors. R² is 0.727 (adjusted 0.726). With the numeric factors only, R² is 0.598.</li>
+                  <li><strong>Comparison of effects:</strong> the numeric factors were standardized, so that coefficients show the change in score for a one standard deviation increase (attendance 2.30, hours studied 1.77, previous scores 0.70, tutoring sessions 0.61, physical activity 0.19, sleep 0.00).</li>
+                  <li><strong>Residual check:</strong> residual standard deviation 2.03 points, 50 residuals beyond three standard deviations, largest 30 points.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Repository structure</summary>
+              <div class="fold-body">
+<pre class="code-block">student_performance_analysis.ipynb   the full analysis
+StudentPerformanceFactors.csv        the data
+figures/                             charts (png and interactive html)
+results/                             result tables as csv
+requirements.txt
+README.md</pre>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Possible next steps</summary>
+              <div class="fold-body">
+                <ul class="plain-list">
+                  <li>Check the source of the dataset and how it was created.</li>
+                  <li>Test interactions (for example attendance and hours studied together).</li>
+                  <li>Repeat the model with a method that is less sensitive to the very high scores (robust regression).</li>
+                  <li>Build a small interactive dashboard with Dash.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>How to run, tools and data attribution</summary>
+              <div class="fold-body">
+                <p class="block-title">How to run</p>
+                <ol class="num-list" style="margin-bottom: 16px;">
+                  <li>Clone the repository or download it as a zip file.</li>
+                  <li>Install the requirements:</li>
+                </ol>
+                <code class="code-line">pip install -r requirements.txt</code>
+                <ol class="num-list" start="3" style="margin-bottom: 16px;">
+                  <li>Open <code class="inline">student_performance_analysis.ipynb</code> in JupyterLab, in the same folder as the csv file.</li>
+                  <li>Run <code class="inline">Kernel &gt; Restart Kernel and Run All Cells</code>.</li>
+                </ol>
+                <p>Tested with Python 3.12, pandas 2.3, NumPy 2.3, SciPy 1.16, statsmodels 0.15, Plotly 7.1, matplotlib 3.10.</p>
+
+                <p class="block-title" style="margin-top: 24px;">Tools</p>
+                <p>Python, pandas, SciPy, statsmodels, Plotly, matplotlib, JupyterLab</p>
+
+                <p class="block-title" style="margin-top: 24px;">Author</p>
+                <p><strong>Maryam Talebzadeh</strong><br>Data analytics portfolio: <a href="https://github.com/Maryta89" target="_blank" rel="noopener">Maryta89 on GitHub</a></p>
+              </div>
+            </details>
+
+          </div>
+
+          <ul class="chips">
+            <li>Python</li>
+            <li>pandas</li>
+            <li>statsmodels</li>
+            <li>Plotly</li>
+            <li>Regression</li>
+          </ul>
+
+          <div class="buttons">
+            <a class="btn btn-light" href="https://github.com/Maryta89/Student-performance" target="_blank" rel="noopener">View repository</a>
+            <a class="btn btn-outline" href="https://github.com/Maryta89/Student-performance/blob/master/student_performance_analysis.ipynb" target="_blank" rel="noopener">View notebook</a>
+          </div>
+
+        </article>
 
           <article class="project-card">
             <p class="project-index">Project 05</p>
