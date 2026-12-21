@@ -1439,22 +1439,325 @@ README.md</pre>
 
         </article>
 
-          <article class="project-card">
-            <p class="project-index">Project 05</p>
-            <h3>Diabetes dataset: cleaning and visualization</h3>
-            <p class="project-meta">Exploratory data analysis with Python</p>
-            <p class="project-desc">Cleaning and visualizing a diabetes dataset: glucose distribution, blood pressure and BMI compared with diagnosed diabetes, and differences between groups.</p>
-            <ul class="chips">
-              <li>Python</li>
-              <li>Data cleaning</li>
-              <li>Visualization</li>
-            </ul>
-            <div class="buttons">
-              <!-- Add your repository link below, then remove the comment marks:
-              <a class="btn btn-light" href="PUT-REPOSITORY-LINK-HERE" target="_blank" rel="noopener">View repository</a>
-              -->
+        <!-- ================= PROJECT 05 (full detail) ================= -->
+        <article class="project-wide" id="project-5">
+
+          <p class="project-index">Project 05</p>
+          <h2>Diabetes dataset: cleaning and visualization</h2>
+          <p class="project-meta">100,000 people, 31 columns</p>
+          <p class="project-desc">Exploratory analysis of a diabetes dataset: data cleaning with a documented outlier decision, a comparison of HbA1c, glucose, BMI and blood pressure between people with and without a diagnosis, effect sizes for 20 measures, and a logistic regression without the glucose measures.</p>
+
+          <p class="wide-result" style="margin-top: 0;">HbA1c and glucose separate the two groups most, but the diagnosis is closely tied to them. Without the glucose measures, family history is the strongest factor and the model predicts poorly (AUC 0.66).</p>
+
+          <div class="info-box" style="margin-bottom: 40px;">
+            <p class="block-title">Research questions</p>
+            <ol class="num-list">
+              <li>How do HbA1c, glucose, BMI and blood pressure differ between people with and without a diagnosed diabetes?</li>
+              <li>Which measures separate the two groups most (effect size)?</li>
+              <li>How do lifestyle, medical history and background factors relate to the diagnosis?</li>
+              <li>How does the handling of outliers change the results?</li>
+            </ol>
+          </div>
+
+          <p class="block-title">Main results</p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <p class="kpi-name">HbA1c, diagnosed vs not</p>
+              <p class="kpi-value">d = 1.89</p>
+              <p class="kpi-note">6.97 vs 5.84</p>
             </div>
-          </article>
+            <div class="kpi">
+              <p class="kpi-name">Fasting glucose, diagnosed vs not</p>
+              <p class="kpi-value">d = 1.21</p>
+              <p class="kpi-note">116.8 vs 102.6</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-name">BMI and systolic blood pressure</p>
+              <p class="kpi-value">d = 0.20</p>
+              <p class="kpi-note">small difference in both</p>
+            </div>
+            <div class="kpi naive">
+              <p class="kpi-name">Model without glucose measures</p>
+              <p class="kpi-value">AUC = 0.66</p>
+              <p class="kpi-note">with glucose measures: 0.93</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <p class="block-title">Mean by diabetes stage</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Measure</th><th>No diabetes</th><th>Pre-diabetes</th><th>Type 2</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>People</td><td>7,981</td><td>31,845</td><td>59,774</td></tr>
+                    <tr><td>HbA1c</td><td>5.20</td><td>6.01</td><td>6.97</td></tr>
+                    <tr><td>Fasting glucose</td><td>90.06</td><td>105.77</td><td>116.80</td></tr>
+                    <tr><td>Post-meal glucose</td><td>114.57</td><td>141.58</td><td>175.95</td></tr>
+                    <tr><td>BMI</td><td>24.64</td><td>25.33</td><td>25.90</td></tr>
+                    <tr><td>Systolic blood pressure</td><td>112.30</td><td>114.63</td><td>116.95</td></tr>
+                    <tr><td>Diastolic blood pressure</td><td>74.28</td><td>75.04</td><td>75.48</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <p class="block-title">Share diagnosed by medical history</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>History</th><th>Without</th><th>With</th><th>People with</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Family history of diabetes</td><td>54.9 %</td><td>78.3 %</td><td>21,941</td></tr>
+                    <tr><td>Hypertension</td><td>59.2 %</td><td>62.3 %</td><td>25,080</td></tr>
+                    <tr><td>Cardiovascular disease</td><td>59.6 %</td><td>65.0 %</td><td>7,920</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <p class="block-title">Largest differences between diagnosed and not diagnosed</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Measure</th><th>Mean, diagnosed</th><th>Mean, not diagnosed</th><th>Effect size (d)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>HbA1c</td><td>6.97</td><td>5.84</td><td>1.89</td></tr>
+                <tr><td>Post-meal glucose</td><td>175.94</td><td>136.17</td><td>1.66</td></tr>
+                <tr><td>Fasting glucose</td><td>116.79</td><td>102.61</td><td>1.21</td></tr>
+                <tr><td>Diabetes risk score</td><td>32.27</td><td>27.15</td><td>0.59</td></tr>
+                <tr><td>Age</td><td>51.88</td><td>47.49</td><td>0.28</td></tr>
+                <tr><td>Physical activity (minutes per week)</td><td>111.97</td><td>129.33</td><td>-0.21</td></tr>
+                <tr><td>BMI</td><td>25.90</td><td>25.19</td><td>0.20</td></tr>
+                <tr><td>Systolic blood pressure</td><td>116.91</td><td>114.13</td><td>0.20</td></tr>
+                <tr><td>Waist-to-hip ratio</td><td>0.86</td><td>0.85</td><td>0.16</td></tr>
+                <tr><td>LDL cholesterol</td><td>104.84</td><td>100.24</td><td>0.14</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">The ten largest of 20 measures are shown. Alcohol consumption and sleep hours show no difference (d = 0.00). The full table is in the repository (results folder).</p>
+
+          <div class="two-col">
+            <div>
+              <p class="block-title">Share diagnosed by background factor</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Factor</th><th>Highest group</th><th>Lowest group</th><th>Range</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Gender</td><td>Other, 62.2 %</td><td>Female, 59.8 %</td><td>2.4 points</td></tr>
+                    <tr><td>Ethnicity</td><td>Other, 60.8 %</td><td>Hispanic, 59.4 %</td><td>1.4 points</td></tr>
+                    <tr><td>Education</td><td>No formal, 60.5 %</td><td>Postgraduate, 59.4 %</td><td>1.1 points</td></tr>
+                    <tr><td>Income</td><td>High, 60.7 %</td><td>Middle, 59.7 %</td><td>1.0 points</td></tr>
+                    <tr><td>Employment</td><td>Unemployed, 60.2 %</td><td>Retired, 59.5 %</td><td>0.7 points</td></tr>
+                    <tr><td>Smoking</td><td>Former, 60.1 %</td><td>Never, 60.0 %</td><td>0.2 points</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <p class="block-title">Model without glucose measures (odds ratios)</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Factor</th><th>Odds ratio</th><th>95 % interval</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Family history of diabetes</td><td>3.04</td><td>2.91 to 3.17</td></tr>
+                    <tr><td>Age</td><td>1.33</td><td>1.30 to 1.36</td></tr>
+                    <tr><td>Physical activity</td><td>0.81</td><td>0.80 to 0.82</td></tr>
+                    <tr><td>BMI</td><td>1.10</td><td>1.07 to 1.13</td></tr>
+                    <tr><td>Cardiovascular history</td><td>1.07</td><td>1.01 to 1.14</td></tr>
+                    <tr><td>HDL cholesterol</td><td>0.95</td><td>0.93 to 0.97</td></tr>
+                    <tr><td>Diet score</td><td>0.95</td><td>0.93 to 0.96</td></tr>
+                    <tr><td>Triglycerides</td><td>1.05</td><td>1.03 to 1.07</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <p class="block-title">Figures</p>
+
+          <figure class="figure">
+            <img src="diabetes_stages.png" alt="HbA1c, fasting glucose, BMI and systolic blood pressure by diabetes stage: no diabetes, pre-diabetes and type 2">
+            <figcaption><strong>Measures by diabetes stage.</strong> All four rise from no diabetes to type 2. For HbA1c and glucose the steps are clear. For BMI and blood pressure the groups overlap strongly.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="diabetes_distributions.png" alt="Fasting glucose and HbA1c by diagnosis with a dashed line at 126 and 6.5">
+            <figcaption><strong>Fasting glucose and HbA1c by diagnosis.</strong> Nobody without a diagnosis lies above the dashed lines (126 and 6.5), which are commonly used diagnostic thresholds. The diagnosed group overlaps the other group below these lines.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="diabetes_effect_sizes.png" alt="Effect size (Cohen's d) of 20 measures, diagnosed minus not diagnosed">
+            <figcaption><strong>Effect size of 20 measures.</strong> A d of about 0.2 is small, 0.5 medium and 0.8 large. Only the glucose measures and the risk score are large or medium.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="diabetes_model.png" alt="AUC of the logistic regression with and without glucose measures, and odds ratios of the strongest factors without glucose measures">
+            <figcaption><strong>Logistic regression.</strong> Left: AUC on test data (70 % training, 30 % test rows). Right: strongest factors without the glucose measures, with 95 % intervals.</figcaption>
+          </figure>
+
+          <div class="info-box" style="margin-bottom: 32px;">
+            <p class="block-title">How to read these results</p>
+            <ul>
+              <li>These are associations in an exploratory analysis. They are not medical advice and not a clinical tool.</li>
+              <li>The large differences in HbA1c and glucose are expected. In this dataset the diagnosis is closely tied to them: nobody without a diagnosis has an HbA1c of 6.5 or higher or a fasting glucose of 126 or higher.</li>
+              <li>With 100,000 people almost every difference is statistically significant. The effect size (d) shows how large a difference is.</li>
+              <li>BMI and systolic blood pressure differ only a little (d = 0.20). Alcohol consumption and sleep show no difference.</li>
+              <li>Family history of diabetes is the strongest factor outside the glucose measures: 78.3 % of people with a family history are diagnosed, against 54.9 % without.</li>
+              <li>The group "not diagnosed" includes 31,845 people with pre-diabetes.</li>
+              <li>AUC is the chance that the model ranks a randomly chosen diagnosed person above a randomly chosen not diagnosed person (0.5 means chance). Odds ratios are per standard deviation for measured factors and yes vs no for medical history.</li>
+            </ul>
+          </div>
+
+          <div class="info-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="info-box">
+              <p class="block-title">Data</p>
+              <ul>
+                <li>File: diabetes_dataset.csv, 100,000 rows and 31 columns</li>
+                <li>Measures: age, BMI, blood pressure, cholesterol, glucose, insulin, HbA1c, lifestyle and medical history</li>
+                <li>Background factors: gender, ethnicity, education, income, employment, smoking</li>
+                <li>No missing values and no duplicate rows.</li>
+                <!-- TODO: add the original source and license of the dataset here (for example "Source: ..., License: ...") -->
+                <li>A copy of the file is included in the repository.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <p class="block-title">Limitations</p>
+              <ul>
+                <li>The diagnosis follows from the diabetes stage and the glucose measures, so differences in HbA1c and glucose reflect the diagnosis criteria and are not independent findings.</li>
+                <li>The source of the dataset and the way it was created are not verified. Many values pile up at round limits (10.6 % of insulin values are exactly 2.0) and the relationships are unusually clean, which suggests synthetic data.</li>
+                <li>The units of glucose and insulin are not documented.</li>
+                <li>Type 1 (122 people) and gestational diabetes (278 people) are too small for a separate analysis.</li>
+                <li>154 rows have a diastolic pressure equal to or above the systolic pressure, and 2,595 rows have a post-meal glucose below the fasting glucose. They were kept.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="block-title">Details</p>
+          <div class="folds">
+
+            <details class="fold">
+              <summary>Data quality and cleaning</summary>
+              <div class="fold-body">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Check</th><th>Result</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Rows and columns</td><td>100,000 rows, 31 columns</td></tr>
+                      <tr><td>Missing values / duplicate rows</td><td>0 / 0</td></tr>
+                      <tr><td>Age below 18 / BMI below 15</td><td>0 / 0</td></tr>
+                      <tr><td>Diastolic pressure equal to or above systolic</td><td>154 rows</td></tr>
+                      <tr><td>Post-meal glucose below fasting glucose</td><td>2,595 rows</td></tr>
+                      <tr><td>First version: IQR rule on all numeric columns</td><td>48,012 rows left, 51,988 removed</td></tr>
+                      <tr><td>IQR rule on the 20 measured columns only</td><td>11,395 rows flagged (11.4 %), none removed</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>The first version removed outliers with the IQR rule on every numeric column, including the yes/no columns. Every "yes" in the family history, hypertension and cardiovascular columns counted as an outlier, so more than half of the data disappeared. This method was replaced. The flagged rows of the measured columns are plausible clinical values. The table below shows that removing them hardly changes the results, so all 100,000 rows are kept.</p>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Measure</th><th>Difference, all rows</th><th>d, all rows</th><th>Difference, flagged rows removed</th><th>d, flagged rows removed</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>HbA1c</td><td>1.13</td><td>1.89</td><td>1.09</td><td>1.92</td></tr>
+                      <tr><td>Fasting glucose</td><td>14.18</td><td>1.21</td><td>13.31</td><td>1.19</td></tr>
+                      <tr><td>Post-meal glucose</td><td>39.77</td><td>1.66</td><td>38.25</td><td>1.66</td></tr>
+                      <tr><td>BMI</td><td>0.71</td><td>0.20</td><td>0.58</td><td>0.17</td></tr>
+                      <tr><td>Systolic blood pressure</td><td>2.78</td><td>0.20</td><td>2.36</td><td>0.17</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Statistical methods</summary>
+              <div class="fold-body">
+                <ul class="plain-list">
+                  <li><strong>Group comparison:</strong> mean difference and effect size (Cohen's d, difference of means divided by the pooled standard deviation) between diagnosed and not diagnosed people for 20 measured columns.</li>
+                  <li><strong>Stages:</strong> means for no diabetes, pre-diabetes and type 2 (99,600 people).</li>
+                  <li><strong>Medical history and background:</strong> share of diagnosed people in each group.</li>
+                  <li><strong>Logistic regression:</strong> statsmodels, measured factors standardized, 70 % of rows for training and 30 % for testing (fixed random seed). Two models: without and with the glucose measures and the risk score.</li>
+                  <li><strong>AUC:</strong> calculated on the test rows from the ranks of the predicted probabilities.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Repository structure</summary>
+              <div class="fold-body">
+<pre class="code-block">diabetes_analysis.ipynb   the full analysis
+diabetes_dataset.csv      the data
+figures/                  charts (png and interactive html)
+results/                  result tables as csv
+requirements.txt
+README.md</pre>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>Possible next steps</summary>
+              <div class="fold-body">
+                <ul class="plain-list">
+                  <li>Check the source of the dataset and how it was created.</li>
+                  <li>Repeat the analysis on a real-world dataset.</li>
+                  <li>Compare the three stages with a model that respects their order.</li>
+                  <li>Test interactions, for example age and family history.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="fold">
+              <summary>How to run, tools and data attribution</summary>
+              <div class="fold-body">
+                <p class="block-title">How to run</p>
+                <ol class="num-list" style="margin-bottom: 16px;">
+                  <li>Clone the repository or download it as a zip file.</li>
+                  <li>Install the requirements:</li>
+                </ol>
+                <code class="code-line">pip install -r requirements.txt</code>
+                <ol class="num-list" start="3" style="margin-bottom: 16px;">
+                  <li>Open <code class="inline">diabetes_analysis.ipynb</code> in JupyterLab, in the same folder as the csv file.</li>
+                  <li>Run <code class="inline">Kernel &gt; Restart Kernel and Run All Cells</code>.</li>
+                </ol>
+                <p>Tested with Python 3.12, pandas 2.3, NumPy 2.3, SciPy 1.16, statsmodels 0.15, Plotly 7.1, matplotlib 3.10.</p>
+
+                <p class="block-title" style="margin-top: 24px;">Tools</p>
+                <p>Python, pandas, SciPy, statsmodels, Plotly, matplotlib, JupyterLab</p>
+
+                <p class="block-title" style="margin-top: 24px;">Author</p>
+                <p><strong>Maryam Talebzadeh</strong><br>Data analytics portfolio: <a href="https://github.com/Maryta89" target="_blank" rel="noopener">Maryta89 on GitHub</a></p>
+              </div>
+            </details>
+
+          </div>
+
+          <ul class="chips">
+            <li>Python</li>
+            <li>pandas</li>
+            <li>statsmodels</li>
+            <li>Plotly</li>
+            <li>Data cleaning</li>
+          </ul>
+
+          <div class="buttons">
+            <a class="btn btn-light" href="https://github.com/Maryta89/Diabet-analyze" target="_blank" rel="noopener">View repository</a>
+            <a class="btn btn-outline" href="https://github.com/Maryta89/Diabet-analyze/blob/master/diabetes_analysis.ipynb" target="_blank" rel="noopener">View notebook</a>
+          </div>
+
+        </article>
 
           <article class="project-card">
             <p class="project-index">Project 06</p>
