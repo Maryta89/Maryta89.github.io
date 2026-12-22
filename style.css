@@ -1236,6 +1236,37 @@ nav .nav-inner {
   .nav-links a { font-size: 15px; }
 }
 
+/* ---------- Featured project colors ---------- */
+
+#projects.projects { background: #dcb8d3; color: var(--plum); }
+
+#projects .section-label { color: var(--plum); }
+#projects .projects-title { color: var(--plum); }
+
+#projects .project-featured {
+  background: #fffafb;
+  border: 1px solid #ffffff;
+  box-shadow: 0 24px 55px rgba(63, 23, 69, 0.2);
+}
+
+/* text on the left, charts on the right */
+#projects .project-body { order: 1; background: #fffafb; color: #3f1745; }
+#projects .project-media { order: 2; background: #f8ecf2; }
+
+#projects .project-body h3 { color: #3f1745; }
+#projects .project-meta { color: #7b3f86; }
+#projects .project-desc { color: #5c4a5f; }
+#projects .project-result { color: #3f1745; border-left-color: #c98bb4; }
+
+#projects .chips li { color: #3f1745; background: #f8ecf2; border-color: #e3c3d8; }
+
+#projects .btn-light { background: #3f1745; color: #ffffff; }
+#projects .btn-green { background: #f3c9da; color: #3f1745; }
+
+@media (max-width: 900px) {
+  #projects .project-media { order: 0; }
+}
+
 @media (max-width: 600px) {
   .nav-links { display: none; }
 }
