@@ -1077,33 +1077,70 @@ nav .nav-inner {
 /* ---------- Experience photo ---------- */
 
 #experience .experience-inner {
+  position: relative;
   max-width: 1050px;
   display: grid;
-  grid-template-columns: 1fr 300px;
-  column-gap: 44px;
+  grid-template-columns: 320px 1fr;
+  column-gap: 70px;
   align-content: start;
 }
 
-#experience .experience-inner > * { grid-column: 1; }
+#experience .experience-inner > * { grid-column: 2; }
 
 #experience .experience-inner > .exp-photo {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1 / span 3;
   align-self: center;
+  position: relative;
+  z-index: 1;
   width: 100%;
-  border-radius: 160px 160px 24px 24px;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 28px;
+  outline: 2px solid var(--lilac);
+  outline-offset: 12px;
   box-shadow: var(--shadow);
+}
+
+/* dots at the top left of the photo */
+#experience .experience-inner::before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  top: calc(50% - 265px);
+  width: 120px;
+  height: 120px;
+  background-image: radial-gradient(var(--accent) 2px, transparent 2.5px);
+  background-size: 18px 18px;
+  opacity: 0.45;
+}
+
+/* ring at the bottom right of the photo */
+#experience .experience-inner::after {
+  content: "";
+  position: absolute;
+  left: 270px;
+  top: calc(50% + 170px);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0.35;
 }
 
 @media (max-width: 900px) {
   #experience .experience-inner { grid-template-columns: 1fr; }
+  #experience .experience-inner > * { grid-column: 1; }
   #experience .experience-inner > .exp-photo {
     grid-column: 1;
     grid-row: auto;
-    max-width: 300px;
+    max-width: 280px;
+    height: auto;
     justify-self: center;
-    margin-top: 32px;
+    margin-top: 36px;
   }
+  #experience .experience-inner::before,
+  #experience .experience-inner::after { display: none; }
 }
 /* ---------- Mobile ---------- */
 
