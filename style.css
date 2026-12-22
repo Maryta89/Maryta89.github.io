@@ -913,6 +913,39 @@ nav .nav-inner {
   color: var(--muted);
 }
 
+/* ---------- Certificates ---------- */
+
+#certificates.certificates-box {
+  margin: 60px 40px;
+  padding: 60px 0;
+  background: #e8d5e8;
+  border: 1px solid #c9a6d6;
+  border-radius: 36px;
+  box-shadow: 0 20px 50px rgba(63, 23, 69, 0.15);
+}
+
+#certificates .certificates-title {
+  font-family: var(--serif);
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--plum);
+  margin-bottom: 40px;
+}
+
+#certificates .project-featured {
+  background: var(--plum);
+}
+
+@media (max-width: 700px) {
+  #certificates.certificates-box {
+    margin: 30px 12px;
+    padding: 40px 0;
+  }
+  #certificates .certificates-title {
+    font-size: 34px;
+  }
+}
+
 /* ---------- Contact ---------- */
 
 .contact {
