@@ -1267,6 +1267,14 @@ nav .nav-inner {
   #projects .project-media { order: 0; }
 }
 
+/* ---------- Skills background ---------- */
+
+#skills.skills { background: #dcb8d3; }
+
+#skills .section-label,
+#skills .skills-title,
+#skills .skills-intro { color: #3f1745; }
+
 @media (max-width: 600px) {
   .nav-links { display: none; }
 }
