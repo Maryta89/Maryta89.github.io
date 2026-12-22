@@ -1076,11 +1076,13 @@ nav .nav-inner {
 
 /* ---------- Experience photo ---------- */
 
+#experience .container { max-width: 1240px; }
+
 #experience .experience-inner {
   position: relative;
-  max-width: 1050px;
+  max-width: none;
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 400px 1fr;
   column-gap: 70px;
   align-content: start;
 }
@@ -1094,7 +1096,7 @@ nav .nav-inner {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: 440px;
+  height: 550px;
   object-fit: cover;
   border-radius: 28px;
   outline: 2px solid var(--lilac);
@@ -1107,7 +1109,7 @@ nav .nav-inner {
   content: "";
   position: absolute;
   left: -36px;
-  top: calc(50% - 265px);
+  top: calc(50% - 320px);
   width: 120px;
   height: 120px;
   background-image: radial-gradient(var(--accent) 2px, transparent 2.5px);
@@ -1119,8 +1121,8 @@ nav .nav-inner {
 #experience .experience-inner::after {
   content: "";
   position: absolute;
-  left: 270px;
-  top: calc(50% + 170px);
+  left: 350px;
+  top: calc(50% + 225px);
   width: 90px;
   height: 90px;
   border-radius: 50%;
@@ -1134,7 +1136,7 @@ nav .nav-inner {
   #experience .experience-inner > .exp-photo {
     grid-column: 1;
     grid-row: auto;
-    max-width: 280px;
+    max-width: 300px;
     height: auto;
     justify-self: center;
     margin-top: 36px;
