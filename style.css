@@ -1238,10 +1238,10 @@ nav .nav-inner {
 
 /* ---------- Featured project colors ---------- */
 
-#projects.projects { background: #dcb8d3; color: var(--plum); }
+#projects.projects { background: #3f1745; color: #ffffff; }
 
-#projects .section-label { color: var(--plum); }
-#projects .projects-title { color: var(--plum); }
+#projects .section-label { color: #d9a9dc; }
+#projects .projects-title { color: #ffffff; }
 
 #projects .project-featured {
   background: #fffafb;
