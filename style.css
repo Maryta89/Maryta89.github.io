@@ -1058,65 +1058,19 @@ nav .nav-inner {
   color: rgba(253, 246, 248, 0.92);
 }
 
-/* ---------- Experience redesign ---------- */
+/* ---------- Experience: wider, no boxes ---------- */
 
-#experience .experience-inner { max-width: none; margin: 0; }
+#experience .experience-inner { max-width: 940px; }
 
-#experience .exp-list { padding-left: 34px; border-left: 2px solid var(--beige); }
-
-#experience .exp-item {
-  display: grid;
-  grid-template-columns: 210px 1fr;
-  column-gap: 24px;
-  align-content: start;
-  background: #ffffff;
-  border: 1px solid var(--beige);
-  border-radius: 22px;
-  padding: 26px 30px;
-  margin-bottom: 22px;
-  box-shadow: 0 14px 34px rgba(63, 23, 69, 0.08);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-#experience .exp-item:last-child { margin-bottom: 0; padding-bottom: 26px; }
-#experience .exp-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-#experience .exp-item::before { left: -42px; top: 32px; }
-
-#experience .exp-date {
-  grid-column: 1;
-  grid-row: 1 / span 3;
-  justify-self: start;
-  align-self: start;
-  background: var(--panel);
-  border-radius: 999px;
-  padding: 5px 14px;
-  margin: 0;
-}
-
-#experience .exp-item h3,
-#experience .exp-org,
-#experience .exp-sublist { grid-column: 2; }
-
-#experience .exp-sublist { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+#experience .exp-sublist { gap: 4px; }
 
 #experience .exp-sublist li {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  background: #fdf6f8;
-  border: 1px solid var(--panel);
-  border-left: 4px solid var(--lilac);
+  background: none;
+  border: none;
+  border-radius: 0;
   box-shadow: none;
-  padding: 14px 18px;
-}
-
-@media (max-width: 700px) {
-  #experience .exp-item { grid-template-columns: 1fr; row-gap: 8px; padding: 20px; }
-  #experience .exp-date,
-  #experience .exp-item h3,
-  #experience .exp-org,
-  #experience .exp-sublist { grid-column: 1; grid-row: auto; }
-  #experience .exp-sublist { grid-template-columns: 1fr; }
+  backdrop-filter: none;
+  padding: 4px 0;
 }
 
 /* ---------- Mobile ---------- */
