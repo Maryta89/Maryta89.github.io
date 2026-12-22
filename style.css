@@ -1073,6 +1073,38 @@ nav .nav-inner {
   padding: 4px 0;
 }
 
+
+/* ---------- Experience photo ---------- */
+
+#experience .experience-inner {
+  max-width: 1050px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  column-gap: 44px;
+  align-content: start;
+}
+
+#experience .experience-inner > * { grid-column: 1; }
+
+#experience .experience-inner > .exp-photo {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  width: 100%;
+  border-radius: 160px 160px 24px 24px;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 900px) {
+  #experience .experience-inner { grid-template-columns: 1fr; }
+  #experience .experience-inner > .exp-photo {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: 300px;
+    justify-self: center;
+    margin-top: 32px;
+  }
+}
 /* ---------- Mobile ---------- */
 
 @media (max-width: 860px) {
