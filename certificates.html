@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Certificates of Maryam Talebzadeh, data analyst.">
+  <title>Certificates | Maryam Talebzadeh</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="style.css?v=2">
+
+  <style>
+    .cert-page { padding-top: 60px; padding-bottom: 80px; }
+    .cert-title { font-family: var(--serif); font-size: 54px; line-height: 1.1; color: var(--plum); margin: 0 0 40px; }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .cert-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--beige); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s; }
+    .cert-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .cert-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #ffffff; }
+    .cert-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 22px 24px 26px; border-top: 1px solid var(--panel); }
+    .cert-body h2 { font-family: var(--serif); font-size: 23px; line-height: 1.25; margin: 0 0 6px; }
+    .cert-body p { color: var(--muted); margin: 0 0 18px; }
+    .cert-link { margin-top: auto; padding: 8px 22px; border-radius: 999px; background: var(--rose-soft); color: var(--plum); font-weight: 600; font-size: 14px; text-decoration: none; }
+    .cert-link:hover { background: var(--lilac); }
+    .cert-back { margin-top: 48px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="sheet">
+
+    <div id="site-header"></div>
+    <script src="nav.js?v=2"></script>
+
+    <main class="container cert-page">
+
+      <p class="section-label">Certificates</p>
+      <h1 class="cert-title">What I've earned.</h1>
+
+      <div class="cert-grid">
+
+        <article class="cert-card">
+          <a href="certificate1.png" target="_blank"><img src="certificate1.png" alt="Associate Data Analyst certificate"></a>
+          <div class="cert-body">
+            <h2>Associate Data Analyst</h2>
+            <p>DataCamp · Feb 2026 · Valid until Feb 2028</p>
+            <a class="cert-link" href="https://www.datacamp.com/certificate/DAA0011062344530" target="_blank" rel="noopener">Verify</a>
+          </div>
+        </article>
+
+        <article class="cert-card">
+          <a href="cert-cisco.png" target="_blank"><img src="cert-cisco.png" alt="Data Analytics Essentials certificate"></a>
+          <div class="cert-body">
+            <h2>Data Analytics Essentials</h2>
+            <p>Cisco · Aug 2025</p>
+          </div>
+        </article>
+
+        <article class="cert-card">
+          <a href="cert-python.png" target="_blank"><img src="cert-python.png" alt="Data Analysis with Python certificate"></a>
+          <div class="cert-body">
+            <h2>Data Analysis with Python</h2>
+            <p>freeCodeCamp · Jul 2025</p>
+          </div>
+        </article>
+
+        <article class="cert-card">
+          <a href="cert-sql.png" target="_blank"><img src="cert-sql.png" alt="SQL (Basic) certificate"></a>
+          <div class="cert-body">
+            <h2>SQL (Basic)</h2>
+            <p>HackerRank · Jul 2025</p>
+          </div>
+        </article>
+
+        <article class="cert-card">
+          <a href="cert-powerbi.png" target="_blank"><img src="cert-powerbi.png" alt="Power BI Essentials certificate"></a>
+          <div class="cert-body">
+            <h2>Power BI Essentials</h2>
+            <p>FaraDars · Jul 2025</p>
+          </div>
+        </article>
+
+        <article class="cert-card">
+          <a href="cert-kaggle.png" target="_blank"><img src="cert-kaggle.png" alt="Data Visualization certificate"></a>
+          <div class="cert-body">
+            <h2>Data Visualization</h2>
+            <p>Kaggle · Jul 2025</p>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="cert-back">
+        <a class="btn btn-projects" href="index.html#certificates">Back to home</a>
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
