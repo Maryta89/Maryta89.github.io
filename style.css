@@ -1285,9 +1285,9 @@ nav .nav-inner {
 
 .strip .container { max-width: 1240px; }
 
-.strip .strip-label { font-size: 13px; color: #3f1745; }
+.strip .strip-label { font-size: 15px; color: #3f1745; }
 
-.strip .strip-value { font-size: 22px; color: #3f1745; }
+.strip .strip-value { font-size: 26px; color: #3f1745; }
 
 .strip .strip-item { border-color: rgba(63, 23, 69, 0.25); }
 
