@@ -1294,3 +1294,30 @@ nav .nav-inner {
 @media (max-width: 700px) {
   .strip .strip-value { font-size: 19px; }
 }
+
+/* ---------- Experience photo: full image ---------- */
+
+#experience .experience-inner > .exp-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1478 / 909;
+  object-fit: cover;
+}
+
+@media (min-width: 901px) {
+  #experience .experience-inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: 60px;
+  }
+
+  #experience .experience-inner::before,
+  #experience .experience-inner::after {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  #experience .experience-inner > .exp-photo {
+    max-width: 100%;
+  }
+}
