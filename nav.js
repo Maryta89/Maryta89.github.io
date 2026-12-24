@@ -11,7 +11,7 @@
           '<a href="index.html#skills">Skills</a>' +
           '<a href="projects.html">Projects</a>' +
           '<a href="index.html#education">Education</a>' +
-          '<a href="index.html#certificates">Certificates</a>' +
+          '<a href="certificates.html">Certificates</a>' +
           '<a href="index.html#experience">Experience</a>' +
           '<a href="index.html#contact">Contact</a>' +
         '</div>' +
