@@ -512,7 +512,7 @@
   <div class="sheet">
 
     <div id="site-header"></div>
-    <script src="nav.js?v=2"></script>
+    <script src="nav.js?v=4"></script>
 
     <section class="projects projects-page">
       <div class="container">
@@ -1146,7 +1146,7 @@ README.md</pre>
 
           <p class="project-index">Project 04</p>
           <h2>Student performance analytics</h2>
-          <p class="project-meta">6,607 students, 20 columns</p>
+          <p class="project-meta">Synthetic dataset · 6,607 student records, 20 columns</p>
           <p class="project-desc">Exploratory analysis of the factors related to student exam scores: correlations, group comparisons and a combined regression model. The factors include attendance, hours studied, previous scores, tutoring sessions, physical activity, sleep, gender, school type and several background factors.</p>
 
           <p class="wide-result" style="margin-top: 0;">Attendance (r = 0.58) and hours studied (r = 0.45) had the strongest relationship with the exam score. Gender and school type showed no difference.</p>
@@ -1317,7 +1317,7 @@ README.md</pre>
                 <li>Numeric columns: hours studied, attendance, sleep hours, previous scores, tutoring sessions, physical activity, exam score</li>
                 <li>Categorical columns: parental involvement, access to resources, motivation level, family income, teacher quality, school type, gender and others</li>
                 <li>229 rows have a missing value in teacher quality, parental education level or distance from home. All rows are used.</li>
-                <!-- TODO: add the original source and license of the dataset here (for example "Source: ..., License: ...") -->
+                <li>Source: <a href="https://www.kaggle.com/datasets/lainguyn123/student-performance-factors" target="_blank" rel="noopener">Student Performance Factors</a> by Lai Nguyen, Kaggle (synthetic data).</li>
                 <li>A copy of the file is included in the repository.</li>
               </ul>
             </div>
@@ -1325,7 +1325,7 @@ README.md</pre>
               <p class="block-title">Limitations</p>
               <ul>
                 <li>Observational data, so no causal conclusions.</li>
-                <li>The source of the dataset and the way it was created are not verified. The factors are almost completely independent of each other, which is unusual in real school data.</li>
+                <li>The data is synthetic, so the results describe this dataset and not real students.</li>
                 <li>One exam score is 101, above the usual maximum of 100. It was kept. The combined model leaves 50 residuals beyond three standard deviations.</li>
                 <li>Only linear relationships were tested, without interaction terms.</li>
                 <li>The unit of hours studied is not documented in the data.</li>
@@ -1444,7 +1444,7 @@ README.md</pre>
 
           <p class="project-index">Project 05</p>
           <h2>Diabetes dataset: cleaning and visualization</h2>
-          <p class="project-meta">100,000 people, 31 columns</p>
+          <p class="project-meta">Synthetic dataset · 100,000 records, 31 columns</p>
           <p class="project-desc">Exploratory analysis of a diabetes dataset: data cleaning with a documented outlier decision, a comparison of HbA1c, glucose, BMI and blood pressure between people with and without a diagnosis, effect sizes for 20 measures, and a logistic regression without the glucose measures.</p>
 
           <p class="wide-result" style="margin-top: 0;">HbA1c and glucose separate the two groups most, but the diagnosis is closely tied to them. Without the glucose measures, family history is the strongest factor and the model predicts poorly (AUC 0.66).</p>
@@ -1626,7 +1626,7 @@ README.md</pre>
                 <li>Measures: age, BMI, blood pressure, cholesterol, glucose, insulin, HbA1c, lifestyle and medical history</li>
                 <li>Background factors: gender, ethnicity, education, income, employment, smoking</li>
                 <li>No missing values and no duplicate rows.</li>
-                <!-- TODO: add the original source and license of the dataset here (for example "Source: ..., License: ...") -->
+                <li>Source: <a href="https://www.kaggle.com/datasets/mohankrishnathalla/diabetes-health-indicators-dataset" target="_blank" rel="noopener">Diabetes Health Indicators Dataset</a> by Mohan Krishna Thalla, Kaggle (synthetic data). License: CC0 (Public Domain).</li>
                 <li>A copy of the file is included in the repository.</li>
               </ul>
             </div>
@@ -1634,7 +1634,7 @@ README.md</pre>
               <p class="block-title">Limitations</p>
               <ul>
                 <li>The diagnosis follows from the diabetes stage and the glucose measures, so differences in HbA1c and glucose reflect the diagnosis criteria and are not independent findings.</li>
-                <li>The source of the dataset and the way it was created are not verified. Many values pile up at round limits (10.6 % of insulin values are exactly 2.0) and the relationships are unusually clean, which suggests synthetic data.</li>
+                <li>The data is synthetic, so the results do not describe real patients. Many values pile up at round limits (10.6 % of insulin values are exactly 2.0).</li>
                 <li>The units of glucose and insulin are not documented.</li>
                 <li>Type 1 (122 people) and gestational diabetes (278 people) are too small for a separate analysis.</li>
                 <li>154 rows have a diastolic pressure equal to or above the systolic pressure, and 2,595 rows have a post-meal glucose below the fasting glucose. They were kept.</li>
